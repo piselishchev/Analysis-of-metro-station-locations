@@ -65,8 +65,8 @@
   },
   "files": {
     "boundary.geojson": {
-      "sha256": "2932a2ff3c208bc1aac9a1e4cf18f12db4d67b71269b81fd3534bb669323c0e4",
-      "bytes": 304716
+      "sha256": "ad72a3211cb84b69359415e26eec065bf4e0a103314385bb7ac8d42611820093",
+      "bytes": 288621
     },
     "buildings.json.gz": {
       "sha256": "02d9b470ff417f94ce7914c1fcd7d05f1214426178ec020008a799b31612d5f5",
@@ -81,8 +81,8 @@
       "bytes": 1015806
     },
     "stations.json": {
-      "sha256": "13f259d64355635a1ac675e7072602ecd62217190a79e8974090be25245c434d",
-      "bytes": 4383
+      "sha256": "0b527e1c10629ad7a798ed001f59e93f445a33f6a5fd12914e55356df1d4dec5",
+      "bytes": 4136
     }
   },
   "reproduction": "python -m scripts.prepare_data --source PATH_TO_EXTRACTED_ARCHIVE"
