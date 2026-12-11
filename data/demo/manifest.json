@@ -1,0 +1,89 @@
+{
+  "version": "nn-2026.02-drive-v1",
+  "city": "Нижний Новгород",
+  "metric_crs": "EPSG:32638",
+  "geojson_crs": "EPSG:4326 (долгота, широта, RFC 7946)",
+  "bbox_lonlat": [
+    43.7206829,
+    56.1876534,
+    44.1119581,
+    56.4023796
+  ],
+  "city_area_km2": 319.025,
+  "network_type": "drive_proxy",
+  "archive_sha256": "8356d440d7d170510745f302fb3de9dcd08c7d890b38dee5e601d100aaab336a",
+  "license": "ODbL-1.0 для слоёв из OSM",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "attribution": "© OpenStreetMap contributors",
+  "building_snapshot": "2026-02-20T00:48:37Z",
+  "drive_snapshot": "2026-02-20",
+  "boundary_snapshot": null,
+  "walk_source": null,
+  "population_quality": "Модельная оценка, без демографической калибровки",
+  "building_counts": {
+    "needs_floor_imputation": 37320,
+    "no_polygon_area_inside": 50,
+    "observed_floors": 21449,
+    "polygon_area_inside": 58719,
+    "restored_tags": 58769,
+    "type_nonresidential": 8831,
+    "type_residential": 25773,
+    "type_unknown": 24165
+  },
+  "demand_cell_count": 14298,
+  "demand_step_m": 100,
+  "source_hashes": {
+    "4a9ca58356d6568170a84afe6db145d53467151b.json": "95d99f06ab4cfec8bd589ef1bb198956af5f6fdb8c590fa3c2014071924c25b0",
+    "fa8890c6a9ddb7b0fc93d3525517176953945a48.json": "6faa0dc35e4b21460c1f79d28ea8cc43796f5f1322fbcf751192dc38dbac59fc",
+    "buildings_cache.json": "844a8ea09d74ebf353145e997eabcdcc81dceba97fc3b38846b6676371b360f9",
+    "graph_drive.graphml": "c26a83dc8a0da13bc1f52a59c92e3217adbe4df21397d6cb8877b0a69bb258eb",
+    "city_data.json": "28aa9219ddc54a26436a0eac539023fa740a2a4616726269d2d1804a4743e05e"
+  },
+  "columns": {
+    "buildings": [
+      "element",
+      "osm_id",
+      "building",
+      "levels_tag",
+      "observed_floors",
+      "imputed_floors",
+      "osm_tag_match",
+      "inside_footprint_m2",
+      "x_m",
+      "y_m"
+    ],
+    "demand": [
+      "i",
+      "j",
+      "x_m",
+      "y_m",
+      "known_residential_floor_area_m2",
+      "missing_residential_footprint_m2",
+      "known_unknown_floor_area_m2",
+      "missing_unknown_footprint_m2"
+    ]
+  },
+  "files": {
+    "boundary.geojson": {
+      "sha256": "2932a2ff3c208bc1aac9a1e4cf18f12db4d67b71269b81fd3534bb669323c0e4",
+      "bytes": 304716
+    },
+    "buildings.json.gz": {
+      "sha256": "02d9b470ff417f94ce7914c1fcd7d05f1214426178ec020008a799b31612d5f5",
+      "bytes": 1048032
+    },
+    "demand.json.gz": {
+      "sha256": "aa657ed9add4e05dc790fe24a8918c619aa0401ee23120d8c981a68a1c718fb3",
+      "bytes": 216863
+    },
+    "drive.graphml.gz": {
+      "sha256": "c0997292d43db32c7bba0fa89e8d942c7ff8fe127c41f17b087d834ecc345b4f",
+      "bytes": 1015806
+    },
+    "stations.json": {
+      "sha256": "13f259d64355635a1ac675e7072602ecd62217190a79e8974090be25245c434d",
+      "bytes": 4383
+    }
+  },
+  "reproduction": "python -m scripts.prepare_data --source PATH_TO_EXTRACTED_ARCHIVE"
+}

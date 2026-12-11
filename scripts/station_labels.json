@@ -1,0 +1,25 @@
+{
+  "metro": [
+    {"name": "Парк культуры", "opened": "1989-11-15"},
+    {"name": "Кировская", "opened": "1989-11-15"},
+    {"name": "Комсомольская", "opened": "1987-08-08"},
+    {"name": "Автозаводская", "opened": "1987-08-08"},
+    {"name": "Пролетарская", "opened": "1985-11-20"},
+    {"name": "Двигатель Революции", "opened": "1985-11-20"},
+    {"name": "Заречная", "opened": "1985-11-20"},
+    {"name": "Ленинская", "opened": "1985-11-20"},
+    {"name": "Чкаловская", "opened": "1985-11-20"},
+    {"name": "Московская", "opened": "1985-11-20"},
+    {"name": "Горьковская", "opened": "2012-11-04"},
+    {"name": "Стрелка", "opened": "2018-06-12"},
+    {"name": "Канавинская", "opened": "1993-12-20"},
+    {"name": "Бурнаковская", "opened": "1993-12-20"},
+    {"name": "Буревестник", "opened": "2002-09-09"}
+  ],
+  "sources": {
+    "coordinates": "city_data.json исходного ZIP; дата и метод съёмки не указаны",
+    "chronology": "https://www.subterramuseum.com/metrostroenie/history/istoriya-stroitelstva-metro-v-nizhnem-novgorode/",
+    "gorkovskaya": "https://base.garant.ru/36515248/",
+    "strelka": "https://www.mintrans.gov.ru/file/429309#page=25"
+  }
+}
