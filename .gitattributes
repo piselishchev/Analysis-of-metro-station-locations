@@ -1,0 +1,5 @@
+data/demo/*.geojson text eol=lf
+data/demo/*.json text eol=lf
+data/validation/*.json text eol=lf
+*.gz binary
+*.png binary

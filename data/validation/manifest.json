@@ -1,0 +1,20 @@
+{
+  "source": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/RUS/v1/100m/constrained/rus_pop_2025_CN_100m_R2025A_v1.tif",
+  "catalogue": "https://doi.org/10.5258/SOTON/WP00839",
+  "range_mirror": "https://data-geo.baobabtech.app/worldpop/r2025a/100m/2025/rus.tif",
+  "attribution": "WorldPop Global2 R2025A v1, University of Southampton",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "boundary_attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "region": "Нижний Новгород",
+  "year": 2025,
+  "source_cell_arcseconds": 3,
+  "columns": [
+    "lon",
+    "lat",
+    "estimated_people"
+  ],
+  "selection": "Центр пикселя внутри границы, население больше нуля, округление 6 знаков",
+  "sha256": "674dbd7bc3eb960b0d7fa0c0022b82c66384b738476085e2a91609c69e5e9ab7",
+  "count": 54170
+}

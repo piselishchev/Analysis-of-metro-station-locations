@@ -1,0 +1,11 @@
+-r requirements.txt
+rasterio==1.4.4
+affine==3.0.1
+attrs==26.1.0
+cligj==0.7.2
+click-plugins==1.1.1.2
+pyparsing==3.3.5
+requests==2.34.2
+charset-normalizer==3.5.3
+idna==3.22
+urllib3==2.8.0

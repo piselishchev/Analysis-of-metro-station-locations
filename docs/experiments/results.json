@@ -1,0 +1,3406 @@
+{
+  "date_utc": "2026-12-11T18:10:26+00:00",
+  "seed": 20261211,
+  "dataset": {
+    "dataset": "nn-2026.02-drive-v1",
+    "city": "Нижний Новгород",
+    "bbox_lonlat": [
+      43.7206829,
+      56.1876534,
+      44.1119581,
+      56.4023796
+    ],
+    "boundary_km2": 319.025,
+    "metric_crs": "EPSG:32638",
+    "building_snapshot": "2026-02-20T00:48:37Z",
+    "network_type": "drive_proxy",
+    "demand_step_m": 100,
+    "snap_limit_m": 300,
+    "network_nodes": 5643,
+    "network_arcs": 14217,
+    "network_components": 1,
+    "attribution": "© OpenStreetMap contributors",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "population_quality": "Модельная оценка, без демографической калибровки"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "shapely": "2.1.2",
+      "networkx": "3.6.1",
+      "pyproj": "3.7.2",
+      "flask": "3.1.2"
+    }
+  },
+  "common_pool": [
+    {
+      "scenario": {
+        "k": 1,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "legacy",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 1,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 76387.52467477601,
+        "additional_people": 22227.010028816,
+        "additional_city_share": 0.016054655978367423,
+        "additional_unserved_share": 0.016708290150855624,
+        "uncovered_people": 1308071.292677985,
+        "uncovered_share": 0.9448249931905974,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3897.205494135356,
+          "median_m": 3048.7469507299334
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-12394757462",
+          "cell": "1000:439:6241",
+          "lon": 44.0157795,
+          "lat": 56.318184900000006
+        }
+      ],
+      "seconds_including_evaluation": 0.5684660000006261
+    },
+    {
+      "scenario": {
+        "k": 1,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "population",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 1,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 77498.201054473,
+        "additional_people": 23337.686408513004,
+        "additional_city_share": 0.016856901856522718,
+        "additional_unserved_share": 0.017543197913601073,
+        "uncovered_people": 1306960.616298288,
+        "uncovered_share": 0.9440227473124422,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3842.4112952169203,
+          "median_m": 3000.6468600469343
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        }
+      ],
+      "seconds_including_evaluation": 0.07885779999924125
+    },
+    {
+      "scenario": {
+        "k": 1,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 1,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 77498.201054473,
+        "additional_people": 23337.686408513004,
+        "additional_city_share": 0.016856901856522718,
+        "additional_unserved_share": 0.017543197913601073,
+        "uncovered_people": 1306960.616298288,
+        "uncovered_share": 0.9440227473124422,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3842.4112952169203,
+          "median_m": 3000.6468600469343
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        }
+      ],
+      "seconds_including_evaluation": 0.09389290000035544
+    },
+    {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "legacy",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 100036.16991551602,
+        "additional_people": 45875.655269556,
+        "additional_city_share": 0.033136164611436654,
+        "additional_unserved_share": 0.034485239270178214,
+        "uncovered_people": 1284422.6474372451,
+        "uncovered_share": 0.9277434845575283,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 811.767363338,
+        "overlap_new_share": 0.017694948629468514,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3819.098273676622,
+          "median_m": 2963.217115431801
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-12394757462",
+          "cell": "1000:439:6241",
+          "lon": 44.0157795,
+          "lat": 56.318184900000006
+        },
+        {
+          "id": "osm-260751857",
+          "cell": "1000:439:6242",
+          "lon": 44.0142207,
+          "lat": 56.3268206
+        },
+        {
+          "id": "osm-351185408",
+          "cell": "1000:429:6235",
+          "lon": 43.861087700000006,
+          "lat": 56.2604844
+        }
+      ],
+      "seconds_including_evaluation": 0.08237170000029437
+    },
+    {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "population",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 97859.02238527701,
+        "additional_people": 43698.50773931701,
+        "additional_city_share": 0.031563602464444125,
+        "additional_unserved_share": 0.032848653306106035,
+        "uncovered_people": 1286599.7949674842,
+        "uncovered_share": 0.9293160467045208,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3562.471642033766,
+          "median_m": 2711.607820785259
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-413544190",
+          "cell": "1000:434:6238",
+          "lon": 43.9399441,
+          "lat": 56.2853127
+        },
+        {
+          "id": "osm-420480159",
+          "cell": "1000:442:6238",
+          "lon": 44.075522600000006,
+          "lat": 56.28950499999999
+        }
+      ],
+      "seconds_including_evaluation": 0.08365489999960118
+    },
+    {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 111079.71782548001,
+        "additional_people": 56919.20317952,
+        "additional_city_share": 0.0411129623114076,
+        "additional_unserved_share": 0.042786796813695585,
+        "uncovered_people": 1273379.0995272808,
+        "uncovered_share": 0.919766686857557,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 2362.8306934589996,
+        "overlap_new_share": 0.04151201284400913,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3758.8993700512933,
+          "median_m": 2915.5963057063996
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        }
+      ],
+      "seconds_including_evaluation": 0.08419689999936963
+    },
+    {
+      "scenario": {
+        "k": 5,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "legacy",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 5,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 121611.794006704,
+        "additional_people": 67451.279360744,
+        "additional_city_share": 0.04872032198813853,
+        "additional_unserved_share": 0.050703875381558176,
+        "uncovered_people": 1262847.023346057,
+        "uncovered_share": 0.9121593271808263,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 811.767363338,
+        "overlap_new_share": 0.012034869776101548,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3049.35286095599,
+          "median_m": 2445.5357757505267
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-12394757462",
+          "cell": "1000:439:6241",
+          "lon": 44.0157795,
+          "lat": 56.318184900000006
+        },
+        {
+          "id": "osm-260751857",
+          "cell": "1000:439:6242",
+          "lon": 44.0142207,
+          "lat": 56.3268206
+        },
+        {
+          "id": "osm-351185408",
+          "cell": "1000:429:6235",
+          "lon": 43.861087700000006,
+          "lat": 56.2604844
+        },
+        {
+          "id": "osm-1128699930",
+          "cell": "1000:429:6245",
+          "lon": 43.8670859,
+          "lat": 56.35297130000001
+        },
+        {
+          "id": "osm-7770626841",
+          "cell": "1000:442:6238",
+          "lon": 44.0659224,
+          "lat": 56.28379749999999
+        }
+      ],
+      "seconds_including_evaluation": 0.08488949999991746
+    },
+    {
+      "scenario": {
+        "k": 5,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "population",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 5,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 116724.594175129,
+        "additional_people": 62564.079529169,
+        "additional_city_share": 0.045190278500879116,
+        "additional_unserved_share": 0.04703011302191985,
+        "uncovered_people": 1267734.2231776319,
+        "uncovered_share": 0.9156893706680856,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 4085.475216423,
+        "overlap_new_share": 0.06493263026849876,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3374.2308332016846,
+          "median_m": 2529.512389725242
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-413544190",
+          "cell": "1000:434:6238",
+          "lon": 43.9399441,
+          "lat": 56.2853127
+        },
+        {
+          "id": "osm-420480159",
+          "cell": "1000:442:6238",
+          "lon": 44.075522600000006,
+          "lat": 56.28950499999999
+        },
+        {
+          "id": "osm-421855864",
+          "cell": "1000:439:6242",
+          "lon": 44.0138968,
+          "lat": 56.319941299999996
+        },
+        {
+          "id": "osm-6515567198",
+          "cell": "1000:437:6238",
+          "lon": 43.9955312,
+          "lat": 56.2906422
+        }
+      ],
+      "seconds_including_evaluation": 0.08377970000037749
+    },
+    {
+      "scenario": {
+        "k": 5,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 5,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 135831.988590116,
+        "additional_people": 81671.473944156,
+        "additional_city_share": 0.05899162396200482,
+        "additional_unserved_share": 0.06139335348919592,
+        "uncovered_people": 1248626.828762645,
+        "uncovered_share": 0.90188802520696,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 2362.8306934589996,
+        "overlap_new_share": 0.02829014419690971,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3197.1292435375885,
+          "median_m": 2589.985757934323
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        },
+        {
+          "id": "osm-421855815",
+          "cell": "1000:434:6237",
+          "lon": 43.9354813,
+          "lat": 56.281534699999995
+        },
+        {
+          "id": "osm-1128620805",
+          "cell": "1000:429:6246",
+          "lon": 43.8667795,
+          "lat": 56.35360240000001
+        }
+      ],
+      "seconds_including_evaluation": 0.08711620000030962
+    },
+    {
+      "scenario": {
+        "k": 10,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "legacy",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 10,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 147184.697891257,
+        "additional_people": 93024.183245297,
+        "additional_city_share": 0.06719173013984596,
+        "additional_unserved_share": 0.06992731108204654,
+        "uncovered_people": 1237274.1194615038,
+        "uncovered_share": 0.8936879190291187,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 811.767363338,
+        "overlap_new_share": 0.008722527589892306,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 2794.6796283422277,
+          "median_m": 2198.1237956328578
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-12394757462",
+          "cell": "1000:439:6241",
+          "lon": 44.0157795,
+          "lat": 56.318184900000006
+        },
+        {
+          "id": "osm-260751857",
+          "cell": "1000:439:6242",
+          "lon": 44.0142207,
+          "lat": 56.3268206
+        },
+        {
+          "id": "osm-351185408",
+          "cell": "1000:429:6235",
+          "lon": 43.861087700000006,
+          "lat": 56.2604844
+        },
+        {
+          "id": "osm-1128699930",
+          "cell": "1000:429:6245",
+          "lon": 43.8670859,
+          "lat": 56.35297130000001
+        },
+        {
+          "id": "osm-7770626841",
+          "cell": "1000:442:6238",
+          "lon": 44.0659224,
+          "lat": 56.28379749999999
+        },
+        {
+          "id": "osm-12887878460",
+          "cell": "1000:426:6247",
+          "lon": 43.8179117,
+          "lat": 56.36976729999999
+        },
+        {
+          "id": "osm-262201165",
+          "cell": "1000:437:6241",
+          "lon": 43.9828435,
+          "lat": 56.3177055
+        },
+        {
+          "id": "osm-1834662177",
+          "cell": "1000:430:6236",
+          "lon": 43.8847568,
+          "lat": 56.265483200000006
+        },
+        {
+          "id": "osm-4439252814",
+          "cell": "1000:442:6240",
+          "lon": 44.071689,
+          "lat": 56.3097673
+        },
+        {
+          "id": "osm-362777172",
+          "cell": "1000:437:6242",
+          "lon": 43.9955954,
+          "lat": 56.327500799999996
+        }
+      ],
+      "seconds_including_evaluation": 0.09428639999896404
+    },
+    {
+      "scenario": {
+        "k": 10,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "population",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 10,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 152194.866191539,
+        "additional_people": 98034.351545579,
+        "additional_city_share": 0.07081059423134851,
+        "additional_unserved_share": 0.0736935102045198,
+        "uncovered_people": 1232263.951161222,
+        "uncovered_share": 0.8900690549376163,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 4782.530434845001,
+        "overlap_new_share": 0.0461840386828389,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3258.352337199785,
+          "median_m": 2244.874599043895
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-413544190",
+          "cell": "1000:434:6238",
+          "lon": 43.9399441,
+          "lat": 56.2853127
+        },
+        {
+          "id": "osm-420480159",
+          "cell": "1000:442:6238",
+          "lon": 44.075522600000006,
+          "lat": 56.28950499999999
+        },
+        {
+          "id": "osm-421855864",
+          "cell": "1000:439:6242",
+          "lon": 44.0138968,
+          "lat": 56.319941299999996
+        },
+        {
+          "id": "osm-6515567198",
+          "cell": "1000:437:6238",
+          "lon": 43.9955312,
+          "lat": 56.2906422
+        },
+        {
+          "id": "osm-351187493",
+          "cell": "1000:429:6235",
+          "lon": 43.8671343,
+          "lat": 56.2553534
+        },
+        {
+          "id": "osm-4439252814",
+          "cell": "1000:442:6240",
+          "lon": 44.071689,
+          "lat": 56.3097673
+        },
+        {
+          "id": "osm-352973248",
+          "cell": "1000:430:6236",
+          "lon": 43.8767821,
+          "lat": 56.266837100000004
+        },
+        {
+          "id": "osm-569665668",
+          "cell": "1000:438:6241",
+          "lon": 44.000203500000005,
+          "lat": 56.3173108
+        },
+        {
+          "id": "osm-1137612927",
+          "cell": "1000:437:6241",
+          "lon": 43.9840316,
+          "lat": 56.31027889999999
+        }
+      ],
+      "seconds_including_evaluation": 0.09015759999965667
+    },
+    {
+      "scenario": {
+        "k": 10,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 10,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 194551.10341712402,
+        "additional_people": 140390.588771164,
+        "additional_city_share": 0.1014046694719359,
+        "additional_unserved_share": 0.10553316386671074,
+        "uncovered_people": 1189907.7139356371,
+        "uncovered_share": 0.859474979697029,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 2362.8306934589996,
+        "overlap_new_share": 0.016611523991377518,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 2679.100547246076,
+          "median_m": 2074.2313360605785
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        },
+        {
+          "id": "osm-421855815",
+          "cell": "1000:434:6237",
+          "lon": 43.9354813,
+          "lat": 56.281534699999995
+        },
+        {
+          "id": "osm-1128620805",
+          "cell": "1000:429:6246",
+          "lon": 43.8667795,
+          "lat": 56.35360240000001
+        },
+        {
+          "id": "osm-420480159",
+          "cell": "1000:442:6238",
+          "lon": 44.075522600000006,
+          "lat": 56.28950499999999
+        },
+        {
+          "id": "osm-351187493",
+          "cell": "1000:429:6235",
+          "lon": 43.8671343,
+          "lat": 56.2553534
+        },
+        {
+          "id": "osm-677429323",
+          "cell": "1000:440:6238",
+          "lon": 44.0365547,
+          "lat": 56.28486349999999
+        },
+        {
+          "id": "osm-303158207",
+          "cell": "1000:434:6238",
+          "lon": 43.947887400000006,
+          "lat": 56.2905973
+        },
+        {
+          "id": "osm-1656796981",
+          "cell": "1000:437:6240",
+          "lon": 43.9819924,
+          "lat": 56.30060819999999
+        }
+      ],
+      "seconds_including_evaluation": 0.09073630000057165
+    },
+    {
+      "scenario": {
+        "k": 30,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "legacy",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 30,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 292669.875188738,
+        "additional_people": 238509.360542778,
+        "additional_city_share": 0.17227624076159548,
+        "additional_unserved_share": 0.1792901336921766,
+        "uncovered_people": 1091788.942164023,
+        "uncovered_share": 0.7886034084073693,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 5976.586987060001,
+        "overlap_new_share": 0.024766339752352543,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 1840.8021265297807,
+          "median_m": 1377.5572768946554
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-12394757462",
+          "cell": "1000:439:6241",
+          "lon": 44.0157795,
+          "lat": 56.318184900000006
+        },
+        {
+          "id": "osm-260751857",
+          "cell": "1000:439:6242",
+          "lon": 44.0142207,
+          "lat": 56.3268206
+        },
+        {
+          "id": "osm-351185408",
+          "cell": "1000:429:6235",
+          "lon": 43.861087700000006,
+          "lat": 56.2604844
+        },
+        {
+          "id": "osm-1128699930",
+          "cell": "1000:429:6245",
+          "lon": 43.8670859,
+          "lat": 56.35297130000001
+        },
+        {
+          "id": "osm-7770626841",
+          "cell": "1000:442:6238",
+          "lon": 44.0659224,
+          "lat": 56.28379749999999
+        },
+        {
+          "id": "osm-12887878460",
+          "cell": "1000:426:6247",
+          "lon": 43.8179117,
+          "lat": 56.36976729999999
+        },
+        {
+          "id": "osm-262201165",
+          "cell": "1000:437:6241",
+          "lon": 43.9828435,
+          "lat": 56.3177055
+        },
+        {
+          "id": "osm-1834662177",
+          "cell": "1000:430:6236",
+          "lon": 43.8847568,
+          "lat": 56.265483200000006
+        },
+        {
+          "id": "osm-4439252814",
+          "cell": "1000:442:6240",
+          "lon": 44.071689,
+          "lat": 56.3097673
+        },
+        {
+          "id": "osm-362777172",
+          "cell": "1000:437:6242",
+          "lon": 43.9955954,
+          "lat": 56.327500799999996
+        },
+        {
+          "id": "osm-303158207",
+          "cell": "1000:434:6238",
+          "lon": 43.947887400000006,
+          "lat": 56.2905973
+        },
+        {
+          "id": "osm-6515567198",
+          "cell": "1000:437:6238",
+          "lon": 43.9955312,
+          "lat": 56.2906422
+        },
+        {
+          "id": "osm-420667617",
+          "cell": "1000:440:6241",
+          "lon": 44.0306219,
+          "lat": 56.31033879999999
+        },
+        {
+          "id": "osm-666811443",
+          "cell": "1000:428:6244",
+          "lon": 43.8363551,
+          "lat": 56.34347389999999
+        },
+        {
+          "id": "osm-1443424872",
+          "cell": "1000:429:6246",
+          "lon": 43.8527741,
+          "lat": 56.36225889999999
+        },
+        {
+          "id": "osm-3561175422",
+          "cell": "1000:430:6243",
+          "lon": 43.8815221,
+          "lat": 56.3354006
+        },
+        {
+          "id": "osm-426956729",
+          "cell": "1000:440:6240",
+          "lon": 44.0310705,
+          "lat": 56.3010674
+        },
+        {
+          "id": "osm-630497734",
+          "cell": "1000:428:6243",
+          "lon": 43.8366955,
+          "lat": 56.3350849
+        },
+        {
+          "id": "osm-258176817",
+          "cell": "1000:441:6241",
+          "lon": 44.0465482,
+          "lat": 56.3158022
+        },
+        {
+          "id": "osm-350455358",
+          "cell": "1000:429:6234",
+          "lon": 43.8556678,
+          "lat": 56.2529007
+        },
+        {
+          "id": "osm-1837007490",
+          "cell": "1000:430:6235",
+          "lon": 43.8743071,
+          "lat": 56.257398099999996
+        },
+        {
+          "id": "osm-323791543",
+          "cell": "1000:442:6239",
+          "lon": 44.0692374,
+          "lat": 56.299339599999996
+        },
+        {
+          "id": "osm-1602513720",
+          "cell": "1000:423:6249",
+          "lon": 43.7611828,
+          "lat": 56.383079599999995
+        },
+        {
+          "id": "osm-305248564",
+          "cell": "1000:435:6243",
+          "lon": 43.9647903,
+          "lat": 56.33133279999999
+        },
+        {
+          "id": "osm-513112169",
+          "cell": "1000:430:6245",
+          "lon": 43.871601,
+          "lat": 56.34522119999999
+        },
+        {
+          "id": "osm-420339609",
+          "cell": "1000:440:6238",
+          "lon": 44.0316167,
+          "lat": 56.291443099999995
+        },
+        {
+          "id": "osm-1985694559",
+          "cell": "1000:422:6249",
+          "lon": 43.7409425,
+          "lat": 56.388025799999994
+        },
+        {
+          "id": "osm-569665668",
+          "cell": "1000:438:6241",
+          "lon": 44.000203500000005,
+          "lat": 56.3173108
+        },
+        {
+          "id": "osm-1769654019",
+          "cell": "1000:435:6232",
+          "lon": 43.96418,
+          "lat": 56.235510700000006
+        },
+        {
+          "id": "osm-359135597",
+          "cell": "1000:429:6231",
+          "lon": 43.8619751,
+          "lat": 56.2198078
+        }
+      ],
+      "seconds_including_evaluation": 0.11616000000140048
+    },
+    {
+      "scenario": {
+        "k": 30,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "population",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 30,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 296954.06350918603,
+        "additional_people": 242793.54886322602,
+        "additional_city_share": 0.17537072668400078,
+        "additional_unserved_share": 0.18251060560567967,
+        "uncovered_people": 1087504.753843575,
+        "uncovered_share": 0.7855089224849641,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 14087.065600433998,
+        "overlap_new_share": 0.055155587115188594,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 1895.2249855500077,
+          "median_m": 1410.8010672072385
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-413544190",
+          "cell": "1000:434:6238",
+          "lon": 43.9399441,
+          "lat": 56.2853127
+        },
+        {
+          "id": "osm-420480159",
+          "cell": "1000:442:6238",
+          "lon": 44.075522600000006,
+          "lat": 56.28950499999999
+        },
+        {
+          "id": "osm-421855864",
+          "cell": "1000:439:6242",
+          "lon": 44.0138968,
+          "lat": 56.319941299999996
+        },
+        {
+          "id": "osm-6515567198",
+          "cell": "1000:437:6238",
+          "lon": 43.9955312,
+          "lat": 56.2906422
+        },
+        {
+          "id": "osm-351187493",
+          "cell": "1000:429:6235",
+          "lon": 43.8671343,
+          "lat": 56.2553534
+        },
+        {
+          "id": "osm-4439252814",
+          "cell": "1000:442:6240",
+          "lon": 44.071689,
+          "lat": 56.3097673
+        },
+        {
+          "id": "osm-352973248",
+          "cell": "1000:430:6236",
+          "lon": 43.8767821,
+          "lat": 56.266837100000004
+        },
+        {
+          "id": "osm-569665668",
+          "cell": "1000:438:6241",
+          "lon": 44.000203500000005,
+          "lat": 56.3173108
+        },
+        {
+          "id": "osm-1137612927",
+          "cell": "1000:437:6241",
+          "lon": 43.9840316,
+          "lat": 56.31027889999999
+        },
+        {
+          "id": "osm-537633554",
+          "cell": "1000:434:6240",
+          "lon": 43.9417738,
+          "lat": 56.30382159999999
+        },
+        {
+          "id": "osm-677509969",
+          "cell": "1000:429:6245",
+          "lon": 43.851578800000006,
+          "lat": 56.352370199999996
+        },
+        {
+          "id": "osm-359135654",
+          "cell": "1000:429:6231",
+          "lon": 43.8663218,
+          "lat": 56.223509699999994
+        },
+        {
+          "id": "osm-598638848",
+          "cell": "1000:442:6239",
+          "lon": 44.0630566,
+          "lat": 56.292243599999985
+        },
+        {
+          "id": "osm-6524142733",
+          "cell": "1000:429:6234",
+          "lon": 43.8614963,
+          "lat": 56.2488818
+        },
+        {
+          "id": "osm-1769654019",
+          "cell": "1000:435:6232",
+          "lon": 43.96418,
+          "lat": 56.235510700000006
+        },
+        {
+          "id": "osm-252786242",
+          "cell": "1000:433:6244",
+          "lon": 43.9276619,
+          "lat": 56.3362381
+        },
+        {
+          "id": "osm-1863399829",
+          "cell": "1000:434:6237",
+          "lon": 43.9344721,
+          "lat": 56.2733406
+        },
+        {
+          "id": "osm-677429323",
+          "cell": "1000:440:6238",
+          "lon": 44.0365547,
+          "lat": 56.28486349999999
+        },
+        {
+          "id": "osm-660506360",
+          "cell": "1000:429:6232",
+          "lon": 43.8592389,
+          "lat": 56.2341443
+        },
+        {
+          "id": "osm-350453338",
+          "cell": "1000:428:6235",
+          "lon": 43.8457578,
+          "lat": 56.25876749999999
+        },
+        {
+          "id": "osm-502346547",
+          "cell": "1000:434:6244",
+          "lon": 43.9404,
+          "lat": 56.3412939
+        },
+        {
+          "id": "osm-2880044366",
+          "cell": "1000:426:6247",
+          "lon": 43.8168849,
+          "lat": 56.3637759
+        },
+        {
+          "id": "osm-6524142718",
+          "cell": "1000:428:6234",
+          "lon": 43.8462682,
+          "lat": 56.2501489
+        },
+        {
+          "id": "osm-324730343",
+          "cell": "1000:438:6242",
+          "lon": 44.0071989,
+          "lat": 56.32757819999999
+        },
+        {
+          "id": "osm-259255594",
+          "cell": "1000:440:6240",
+          "lon": 44.0458905,
+          "lat": 56.3026747
+        },
+        {
+          "id": "osm-13170048801",
+          "cell": "1000:434:6243",
+          "lon": 43.9451423,
+          "lat": 56.3303305
+        },
+        {
+          "id": "osm-1587372635",
+          "cell": "1000:433:6242",
+          "lon": 43.9288526,
+          "lat": 56.326763500000006
+        },
+        {
+          "id": "osm-350432211",
+          "cell": "1000:427:6232",
+          "lon": 43.8287357,
+          "lat": 56.2305749
+        },
+        {
+          "id": "osm-479511994",
+          "cell": "1000:440:6239",
+          "lon": 44.0318119,
+          "lat": 56.30035600000001
+        }
+      ],
+      "seconds_including_evaluation": 0.1157416000005469
+    },
+    {
+      "scenario": {
+        "k": 30,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 30,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 389633.166702157,
+        "additional_people": 335472.652056197,
+        "additional_city_share": 0.2423132041570279,
+        "additional_unserved_share": 0.2521785161821224,
+        "uncovered_people": 994825.650650604,
+        "uncovered_share": 0.718566445011937,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 3803.7400901220008,
+        "overlap_new_share": 0.011093009700310819,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 1748.2940858833415,
+          "median_m": 1216.6627760522852
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-420667617",
+          "cell": "1000:440:6241",
+          "lon": 44.0306219,
+          "lat": 56.31033879999999
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-12394757462",
+          "cell": "1000:439:6241",
+          "lon": 44.0157795,
+          "lat": 56.318184900000006
+        },
+        {
+          "id": "osm-421855815",
+          "cell": "1000:434:6237",
+          "lon": 43.9354813,
+          "lat": 56.281534699999995
+        },
+        {
+          "id": "osm-1128620805",
+          "cell": "1000:429:6246",
+          "lon": 43.8667795,
+          "lat": 56.35360240000001
+        },
+        {
+          "id": "osm-420480159",
+          "cell": "1000:442:6238",
+          "lon": 44.075522600000006,
+          "lat": 56.28950499999999
+        },
+        {
+          "id": "osm-351187493",
+          "cell": "1000:429:6235",
+          "lon": 43.8671343,
+          "lat": 56.2553534
+        },
+        {
+          "id": "osm-677429323",
+          "cell": "1000:440:6238",
+          "lon": 44.0365547,
+          "lat": 56.28486349999999
+        },
+        {
+          "id": "osm-303158207",
+          "cell": "1000:434:6238",
+          "lon": 43.947887400000006,
+          "lat": 56.2905973
+        },
+        {
+          "id": "osm-1656796981",
+          "cell": "1000:437:6240",
+          "lon": 43.9819924,
+          "lat": 56.30060819999999
+        },
+        {
+          "id": "osm-6514257301",
+          "cell": "1000:436:6238",
+          "lon": 43.9810584,
+          "lat": 56.28434419999999
+        },
+        {
+          "id": "osm-537633554",
+          "cell": "1000:434:6240",
+          "lon": 43.9417738,
+          "lat": 56.30382159999999
+        },
+        {
+          "id": "osm-6514195092",
+          "cell": "1000:434:6232",
+          "lon": 43.9503208,
+          "lat": 56.233579399999996
+        },
+        {
+          "id": "osm-323840291",
+          "cell": "1000:441:6242",
+          "lon": 44.0564209,
+          "lat": 56.319493599999994
+        },
+        {
+          "id": "osm-502346547",
+          "cell": "1000:434:6244",
+          "lon": 43.9404,
+          "lat": 56.3412939
+        },
+        {
+          "id": "osm-262456047",
+          "cell": "1000:440:6242",
+          "lon": 44.0303398,
+          "lat": 56.3202515
+        },
+        {
+          "id": "osm-605009964",
+          "cell": "1000:442:6237",
+          "lon": 44.0635884,
+          "lat": 56.28226269999999
+        },
+        {
+          "id": "osm-420477212",
+          "cell": "1000:443:6240",
+          "lon": 44.0798594,
+          "lat": 56.30608899999999
+        },
+        {
+          "id": "osm-1157924763",
+          "cell": "1000:431:6236",
+          "lon": 43.8861203,
+          "lat": 56.264380399999986
+        },
+        {
+          "id": "osm-426956729",
+          "cell": "1000:440:6240",
+          "lon": 44.0310705,
+          "lat": 56.3010674
+        },
+        {
+          "id": "osm-2161569353",
+          "cell": "1000:429:6239",
+          "lon": 43.8530944,
+          "lat": 56.29210539999999
+        },
+        {
+          "id": "osm-359135597",
+          "cell": "1000:429:6231",
+          "lon": 43.8619751,
+          "lat": 56.2198078
+        },
+        {
+          "id": "osm-13093808561",
+          "cell": "1000:441:6236",
+          "lon": 44.0535924,
+          "lat": 56.274077799999986
+        },
+        {
+          "id": "osm-1137612927",
+          "cell": "1000:437:6241",
+          "lon": 43.9840316,
+          "lat": 56.31027889999999
+        },
+        {
+          "id": "osm-1769654019",
+          "cell": "1000:435:6232",
+          "lon": 43.96418,
+          "lat": 56.235510700000006
+        },
+        {
+          "id": "osm-323643671",
+          "cell": "1000:438:6240",
+          "lon": 44.0061573,
+          "lat": 56.3095036
+        },
+        {
+          "id": "osm-610644579",
+          "cell": "1000:429:6232",
+          "lon": 43.866505,
+          "lat": 56.22806309999999
+        },
+        {
+          "id": "osm-11022290150",
+          "cell": "1000:439:6236",
+          "lon": 44.022579400000005,
+          "lat": 56.2655716
+        },
+        {
+          "id": "osm-6524142718",
+          "cell": "1000:428:6234",
+          "lon": 43.8462682,
+          "lat": 56.2501489
+        },
+        {
+          "id": "osm-260751345",
+          "cell": "1000:430:6242",
+          "lon": 43.8748542,
+          "lat": 56.3264762
+        }
+      ],
+      "seconds_including_evaluation": 0.13643319999937376
+    }
+  ],
+  "sensitivity": {
+    "reference": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 111079.71782548001,
+        "additional_people": 56919.20317952,
+        "additional_city_share": 0.0411129623114076,
+        "additional_unserved_share": 0.042786796813695585,
+        "uncovered_people": 1273379.0995272808,
+        "uncovered_share": 0.919766686857557,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 2362.8306934589996,
+        "overlap_new_share": 0.04151201284400913,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3758.8993700512933,
+          "median_m": 2915.5963057063996
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        }
+      ],
+      "jaccard_to_reference": 1.0,
+      "symmetric_mean_nearest_to_reference_m": 0.0
+    },
+    "radius_500": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 500,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 20032.814113328,
+        "covered_after_people": 50490.698843613,
+        "additional_people": 30457.884730285,
+        "additional_city_share": 0.02199984885684347,
+        "additional_unserved_share": 0.022322855660894474,
+        "uncovered_people": 1333968.118509148,
+        "uncovered_share": 0.9635303714268967,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3702.5632225724116,
+          "median_m": 2808.503698119235
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-351185050",
+          "cell": "1000:428:6235",
+          "lon": 43.8517298,
+          "lat": 56.26086449999999
+        },
+        {
+          "id": "osm-5519194243",
+          "cell": "1000:436:6239",
+          "lon": 43.9784136,
+          "lat": 56.30044229999999
+        }
+      ],
+      "jaccard_to_reference": 0.5,
+      "symmetric_mean_nearest_to_reference_m": 792.8803771766741
+    },
+    "radius_1000": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 1000,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 91882.775121621,
+        "covered_after_people": 169157.077182354,
+        "additional_people": 77274.30206073301,
+        "additional_city_share": 0.05581552957168495,
+        "additional_unserved_share": 0.0597831768004522,
+        "uncovered_people": 1215301.7401704069,
+        "uncovered_share": 0.8778171838250839,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 8164.580252981,
+        "overlap_new_share": 0.10554840120065818,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3755.997329285089,
+          "median_m": 2913.7859806770275
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350456566",
+          "cell": "1000:429:6235",
+          "lon": 43.8590534,
+          "lat": 56.25612300000001
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        }
+      ],
+      "jaccard_to_reference": 0.5,
+      "symmetric_mean_nearest_to_reference_m": 129.1581510232357
+    },
+    "grid_500": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 500,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 1479,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 110941.938191234,
+        "additional_people": 56781.423545274,
+        "additional_city_share": 0.041013443544565945,
+        "additional_unserved_share": 0.04268322633332614,
+        "uncovered_people": 1273516.879161527,
+        "uncovered_share": 0.9198662056243988,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 757.111977368,
+        "overlap_new_share": 0.013333797043047461,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3768.9832972538493,
+          "median_m": 2922.5296110978766
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "500:879:12482",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "500:857:12470",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-350455366",
+          "cell": "500:859:12469",
+          "lon": 43.862488,
+          "lat": 56.25228249999999
+        }
+      ],
+      "jaccard_to_reference": null,
+      "symmetric_mean_nearest_to_reference_m": 295.68810209498247
+    },
+    "grid_1500": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1500,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 389,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 109455.557864502,
+        "additional_people": 55295.04321854201,
+        "additional_city_share": 0.039939825241080314,
+        "additional_unserved_share": 0.04156589774340942,
+        "uncovered_people": 1275003.259488259,
+        "uncovered_share": 0.9209398239278845,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3539.0499883189837,
+          "median_m": 2713.1985557496805
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1500:293:4160",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1500:285:4156",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-566601693",
+          "cell": "1500:290:4154",
+          "lon": 43.9533875,
+          "lat": 56.23198880000001
+        }
+      ],
+      "jaccard_to_reference": null,
+      "symmetric_mean_nearest_to_reference_m": 1294.1265802569244
+    },
+    "floor_2": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 2,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1254724.869970492,
+        "covered_before_people": 51154.757251645,
+        "covered_after_people": 107486.56113924901,
+        "additional_people": 56331.803887604,
+        "additional_city_share": 0.044895741876008866,
+        "additional_unserved_share": 0.04680392383651941,
+        "uncovered_people": 1147238.3088312428,
+        "uncovered_share": 0.914334557549834,
+        "unmatched_people": 99513.258494736,
+        "unreachable_valid_people": 1883.913611726,
+        "multiple_new_zones_people": 2346.546581727,
+        "overlap_new_share": 0.04165580400032894,
+        "distance_before": {
+          "mean_m": 4108.216688546636,
+          "median_m": 3311.8810454991562
+        },
+        "distance_after": {
+          "mean_m": 3609.6201196333986,
+          "median_m": 2824.1847469903237
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        }
+      ],
+      "jaccard_to_reference": 1.0,
+      "symmetric_mean_nearest_to_reference_m": 0.0
+    },
+    "floor_5": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 5,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1643926.712117299,
+        "covered_before_people": 60172.02943459,
+        "covered_after_people": 118266.03119794201,
+        "additional_people": 58094.001763352004,
+        "additional_city_share": 0.03533855939875185,
+        "additional_unserved_share": 0.036681187054138364,
+        "uncovered_people": 1525660.6809193569,
+        "uncovered_share": 0.9280588177525134,
+        "unmatched_people": 189538.296605598,
+        "unreachable_valid_people": 2290.0289752609997,
+        "multiple_new_zones_people": 2395.398916923,
+        "overlap_new_share": 0.04123315392664363,
+        "distance_before": {
+          "mean_m": 4436.258559557709,
+          "median_m": 3712.891782831579
+        },
+        "distance_after": {
+          "mean_m": 3996.0291621089714,
+          "median_m": 3119.0131119933
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        }
+      ],
+      "jaccard_to_reference": 1.0,
+      "symmetric_mean_nearest_to_reference_m": 0.0
+    },
+    "residential_20pct": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.2,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1253266.984334452,
+        "covered_before_people": 48295.554581,
+        "covered_after_people": 102919.72540948,
+        "additional_people": 54624.170828480004,
+        "additional_city_share": 0.04358542234916385,
+        "additional_unserved_share": 0.04533233691661602,
+        "uncovered_people": 1150347.258924972,
+        "uncovered_share": 0.9178788504796241,
+        "unmatched_people": 91393.09307064,
+        "unreachable_valid_people": 1609.7446990119997,
+        "multiple_new_zones_people": 2103.7495145280004,
+        "overlap_new_share": 0.03851316152942216,
+        "distance_before": {
+          "mean_m": 4218.485851830344,
+          "median_m": 3406.7381572266663
+        },
+        "distance_after": {
+          "mean_m": 3729.7674922351634,
+          "median_m": 2879.7314509678044
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        }
+      ],
+      "jaccard_to_reference": 1.0,
+      "symmetric_mean_nearest_to_reference_m": 0.0
+    },
+    "residential_50pct": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.5,
+        "method": "coverage",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1515650.65037107,
+        "covered_before_people": 60025.474710919996,
+        "covered_after_people": 119239.71024148,
+        "additional_people": 59214.23553056001,
+        "additional_city_share": 0.039068525135434636,
+        "additional_unserved_share": 0.04067959013123373,
+        "uncovered_people": 1396410.94012959,
+        "uncovered_share": 0.9213277081943078,
+        "unmatched_people": 167650.11599274,
+        "unreachable_valid_people": 2428.8261001299998,
+        "multiple_new_zones_people": 2621.91187239,
+        "overlap_new_share": 0.04427840449002929,
+        "distance_before": {
+          "mean_m": 4249.1416871510655,
+          "median_m": 3469.4951086150804
+        },
+        "distance_after": {
+          "mean_m": 3784.019304681468,
+          "median_m": 2939.425560272566
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-260751836",
+          "cell": "1000:438:6242",
+          "lon": 44.0128151,
+          "lat": 56.32089450000001
+        }
+      ],
+      "jaccard_to_reference": 1.0,
+      "symmetric_mean_nearest_to_reference_m": 0.0
+    },
+    "straight": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "coverage",
+        "distance": "straight"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 219154.979956746,
+        "covered_after_people": 322807.68189000303,
+        "additional_people": 103652.701933257,
+        "additional_city_share": 0.07486875061509773,
+        "additional_unserved_share": 0.0889490780060238,
+        "uncovered_people": 1061651.1354627581,
+        "uncovered_share": 0.7668347531584601,
+        "unmatched_people": 0.0,
+        "unreachable_valid_people": 0.0,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 2857.010267507743,
+          "median_m": 2242.7347359551754
+        },
+        "distance_after": {
+          "mean_m": 2345.4568875463065,
+          "median_m": 1708.3647342001088
+        }
+      },
+      "distance_label": "по прямой",
+      "stations": [
+        {
+          "id": "osm-323640774",
+          "cell": "1000:439:6241",
+          "lon": 44.0221284,
+          "lat": 56.3141664
+        },
+        {
+          "id": "osm-350441540",
+          "cell": "1000:428:6235",
+          "lon": 43.8536538,
+          "lat": 56.257879300000006
+        },
+        {
+          "id": "osm-420480159",
+          "cell": "1000:442:6238",
+          "lon": 44.075522600000006,
+          "lat": 56.28950499999999
+        }
+      ],
+      "jaccard_to_reference": 0.5,
+      "symmetric_mean_nearest_to_reference_m": 873.4214999212015
+    },
+    "custom_80_demand": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "custom",
+        "distance": "network",
+        "weights": {
+          "population": 0.8,
+          "train": 0.2
+        }
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 99841.88061804001,
+        "additional_people": 45681.365972080006,
+        "additional_city_share": 0.0329958286945854,
+        "additional_unserved_share": 0.034339189848720884,
+        "uncovered_people": 1284616.936734721,
+        "uncovered_share": 0.9278838204743795,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3816.2681345696533,
+          "median_m": 2964.0374049035245
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-12394757462",
+          "cell": "1000:439:6241",
+          "lon": 44.0157795,
+          "lat": 56.318184900000006
+        },
+        {
+          "id": "osm-303158207",
+          "cell": "1000:434:6238",
+          "lon": 43.947887400000006,
+          "lat": 56.2905973
+        },
+        {
+          "id": "osm-351187493",
+          "cell": "1000:429:6235",
+          "lon": 43.8671343,
+          "lat": 56.2553534
+        }
+      ],
+      "jaccard_to_reference": 0.2,
+      "symmetric_mean_nearest_to_reference_m": 1384.8419187863049
+    },
+    "custom_80_rail": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "custom",
+        "distance": "network",
+        "weights": {
+          "population": 0.2,
+          "train": 0.8
+        }
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 82782.839790645,
+        "additional_people": 28622.325144685004,
+        "additional_city_share": 0.020674017013676195,
+        "additional_unserved_share": 0.021515719509260615,
+        "uncovered_people": 1301675.977562116,
+        "uncovered_share": 0.9402056321552886,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3509.0265565388318,
+          "median_m": 2708.2994774118333
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-351187493",
+          "cell": "1000:429:6235",
+          "lon": 43.8671343,
+          "lat": 56.2553534
+        },
+        {
+          "id": "osm-666811443",
+          "cell": "1000:428:6244",
+          "lon": 43.8363551,
+          "lat": 56.34347389999999
+        },
+        {
+          "id": "osm-1128699930",
+          "cell": "1000:429:6245",
+          "lon": 43.8670859,
+          "lat": 56.35297130000001
+        }
+      ],
+      "jaccard_to_reference": 0.0,
+      "symmetric_mean_nearest_to_reference_m": 6874.709350151987
+    },
+    "transit": {
+      "scenario": {
+        "k": 3,
+        "radius_m": 800,
+        "grid_m": 1000,
+        "separation_m": 800,
+        "existing_separation_m": 500,
+        "floor_default": 3,
+        "unknown_residential_share": 0.35,
+        "method": "transit",
+        "distance": "network"
+      },
+      "status": "heuristic",
+      "selected_count": 3,
+      "candidates_count": 679,
+      "maximum_found": null,
+      "maximum_proven": false,
+      "metrics": {
+        "city_demand_people": 1384458.817352761,
+        "covered_before_people": 54160.51464595999,
+        "covered_after_people": 67507.914754682,
+        "additional_people": 13347.400108721999,
+        "additional_city_share": 0.009640879122893456,
+        "additional_unserved_share": 0.010033388813293688,
+        "uncovered_people": 1316950.902598079,
+        "uncovered_share": 0.9512387700460714,
+        "unmatched_people": 129521.60453169,
+        "unreachable_valid_people": 2019.2853995709997,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 4234.947275120092,
+          "median_m": 3440.714002080493
+        },
+        "distance_after": {
+          "mean_m": 3871.314848759351,
+          "median_m": 2999.039209085209
+        }
+      },
+      "distance_label": "дорожное приближение",
+      "stations": [
+        {
+          "id": "osm-2019848818",
+          "cell": "1000:434:6241",
+          "lon": 43.9489582,
+          "lat": 56.316721900000005
+        },
+        {
+          "id": "osm-252786766",
+          "cell": "1000:436:6234",
+          "lon": 43.970173,
+          "lat": 56.25552979999999
+        },
+        {
+          "id": "osm-357629294",
+          "cell": "1000:435:6242",
+          "lon": 43.9590827,
+          "lat": 56.3272601
+        }
+      ],
+      "jaccard_to_reference": 0.0,
+      "symmetric_mean_nearest_to_reference_m": 4897.32621505661
+    }
+  },
+  "hidden_stations": {
+    "all_snapshot_2026": true,
+    "holdout_ids": [
+      "metro-11",
+      "metro-12"
+    ],
+    "active_count": 13,
+    "holdout_has_no_role_in_calibration": true,
+    "rows": [
+      {
+        "method": "population",
+        "k": 2,
+        "selected_count": 2,
+        "median_nearest_m": 3393.823813360614,
+        "hit_share_800_m": 0.0,
+        "held_out": [
+          {
+            "id": "metro-11",
+            "name": "Горьковская",
+            "opened": "2012-11-04",
+            "nearest_proposal_m": 1720.2466080163124
+          },
+          {
+            "id": "metro-12",
+            "name": "Стрелка",
+            "opened": "2018-06-12",
+            "nearest_proposal_m": 5067.401018704916
+          }
+        ]
+      },
+      {
+        "method": "population",
+        "k": 5,
+        "selected_count": 5,
+        "median_nearest_m": 2856.2471399559063,
+        "hit_share_800_m": 0.0,
+        "held_out": [
+          {
+            "id": "metro-11",
+            "name": "Горьковская",
+            "opened": "2012-11-04",
+            "nearest_proposal_m": 1381.8404285407746
+          },
+          {
+            "id": "metro-12",
+            "name": "Стрелка",
+            "opened": "2018-06-12",
+            "nearest_proposal_m": 4330.653851371038
+          }
+        ]
+      },
+      {
+        "method": "population",
+        "k": 10,
+        "selected_count": 10,
+        "median_nearest_m": 1862.7485644339645,
+        "hit_share_800_m": 0.5,
+        "held_out": [
+          {
+            "id": "metro-11",
+            "name": "Горьковская",
+            "opened": "2012-11-04",
+            "nearest_proposal_m": 264.66955456945436
+          },
+          {
+            "id": "metro-12",
+            "name": "Стрелка",
+            "opened": "2018-06-12",
+            "nearest_proposal_m": 3460.8275742984747
+          }
+        ]
+      },
+      {
+        "method": "coverage",
+        "k": 2,
+        "selected_count": 2,
+        "median_nearest_m": 3393.823813360614,
+        "hit_share_800_m": 0.0,
+        "held_out": [
+          {
+            "id": "metro-11",
+            "name": "Горьковская",
+            "opened": "2012-11-04",
+            "nearest_proposal_m": 1720.2466080163124
+          },
+          {
+            "id": "metro-12",
+            "name": "Стрелка",
+            "opened": "2018-06-12",
+            "nearest_proposal_m": 5067.401018704916
+          }
+        ]
+      },
+      {
+        "method": "coverage",
+        "k": 5,
+        "selected_count": 5,
+        "median_nearest_m": 2803.9462169813555,
+        "hit_share_800_m": 0.0,
+        "held_out": [
+          {
+            "id": "metro-11",
+            "name": "Горьковская",
+            "opened": "2012-11-04",
+            "nearest_proposal_m": 1380.02723938274
+          },
+          {
+            "id": "metro-12",
+            "name": "Стрелка",
+            "opened": "2018-06-12",
+            "nearest_proposal_m": 4227.865194579971
+          }
+        ]
+      },
+      {
+        "method": "coverage",
+        "k": 10,
+        "selected_count": 10,
+        "median_nearest_m": 2132.278402544105,
+        "hit_share_800_m": 0.5,
+        "held_out": [
+          {
+            "id": "metro-11",
+            "name": "Горьковская",
+            "opened": "2012-11-04",
+            "nearest_proposal_m": 757.0785466082954
+          },
+          {
+            "id": "metro-12",
+            "name": "Стрелка",
+            "opened": "2018-06-12",
+            "nearest_proposal_m": 3507.4782584799145
+          }
+        ]
+      }
+    ]
+  },
+  "archived": {
+    "before_analysis_seconds": 29.016415199999756,
+    "original": [
+      {
+        "k": 1,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ]
+        ],
+        "seconds": 0.5702270999991015,
+        "selected_count": 1,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 67613.25783309399,
+          "additional_people": 13452.743187134,
+          "additional_city_share": 0.009716968839027756,
+          "additional_unserved_share": 0.010112576374608061,
+          "uncovered_people": 1316845.559519667,
+          "uncovered_share": 0.951162680329937,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 3902.251624802508,
+            "median_m": 3063.1489565017614
+          }
+        },
+        "same_candidate_pool": false
+      },
+      {
+        "k": 3,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ],
+          [
+            56.355445,
+            43.865847
+          ],
+          [
+            56.300708,
+            43.977362
+          ]
+        ],
+        "seconds": 1.7340306000005512,
+        "selected_count": 3,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 86238.761171747,
+          "additional_people": 32078.246525787,
+          "additional_city_share": 0.023170242497443275,
+          "additional_unserved_share": 0.02411357397097805,
+          "uncovered_people": 1298220.056181014,
+          "uncovered_share": 0.9377094066715216,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 3292.9075095865423,
+            "median_m": 2717.6808080047167
+          }
+        },
+        "same_candidate_pool": false
+      },
+      {
+        "k": 5,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ],
+          [
+            56.355445,
+            43.865847
+          ],
+          [
+            56.300708,
+            43.977362
+          ],
+          [
+            56.252893,
+            43.852741
+          ],
+          [
+            56.286402,
+            43.985821
+          ]
+        ],
+        "seconds": 2.782847500000571,
+        "selected_count": 5,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 106154.95885278101,
+          "additional_people": 51994.444206821,
+          "additional_city_share": 0.03755578971011947,
+          "additional_unserved_share": 0.039084800830780746,
+          "uncovered_people": 1278303.85849998,
+          "uncovered_share": 0.9233238594588454,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 3110.2817704753543,
+            "median_m": 2506.682668703755
+          }
+        },
+        "same_candidate_pool": false
+      },
+      {
+        "k": 10,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ],
+          [
+            56.355445,
+            43.865847
+          ],
+          [
+            56.300708,
+            43.977362
+          ],
+          [
+            56.252893,
+            43.852741
+          ],
+          [
+            56.286402,
+            43.985821
+          ],
+          [
+            56.33019,
+            43.855275
+          ],
+          [
+            56.237019,
+            43.885484
+          ],
+          [
+            56.339394,
+            43.879265
+          ],
+          [
+            56.318392,
+            44.054496
+          ],
+          [
+            56.329984,
+            43.932912
+          ]
+        ],
+        "seconds": 5.691932599998836,
+        "selected_count": 10,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 132397.78104274202,
+          "additional_people": 78237.266396782,
+          "additional_city_share": 0.056511082464973814,
+          "additional_unserved_share": 0.05881182155730793,
+          "uncovered_people": 1252061.036310019,
+          "uncovered_share": 0.904368566703991,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 2836.440519040156,
+            "median_m": 2157.2696477272416
+          }
+        },
+        "same_candidate_pool": false
+      },
+      {
+        "k": 30,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ],
+          [
+            56.355445,
+            43.865847
+          ],
+          [
+            56.300708,
+            43.977362
+          ],
+          [
+            56.252893,
+            43.852741
+          ],
+          [
+            56.286402,
+            43.985821
+          ],
+          [
+            56.33019,
+            43.855275
+          ],
+          [
+            56.237019,
+            43.885484
+          ],
+          [
+            56.339394,
+            43.879265
+          ],
+          [
+            56.318392,
+            44.054496
+          ],
+          [
+            56.329984,
+            43.932912
+          ],
+          [
+            56.363959,
+            43.815413
+          ],
+          [
+            56.218254,
+            43.800559
+          ],
+          [
+            56.345203,
+            43.82732
+          ],
+          [
+            56.290642,
+            44.068106
+          ],
+          [
+            56.300709,
+            43.873934
+          ],
+          [
+            56.314416,
+            43.899396
+          ],
+          [
+            56.345283,
+            43.935721
+          ],
+          [
+            56.271384,
+            43.910322
+          ],
+          [
+            56.244128,
+            43.980485
+          ],
+          [
+            56.239461,
+            43.959633
+          ],
+          [
+            56.265128,
+            44.021904
+          ],
+          [
+            56.317829,
+            43.983372
+          ],
+          [
+            56.296671,
+            44.034026
+          ],
+          [
+            56.310884,
+            43.808973
+          ],
+          [
+            56.385827,
+            43.754805
+          ],
+          [
+            56.270669,
+            43.931335
+          ],
+          [
+            56.379909,
+            43.792245
+          ],
+          [
+            56.312263,
+            44.075662
+          ],
+          [
+            56.273464,
+            44.05399
+          ],
+          [
+            56.256268,
+            43.928507
+          ]
+        ],
+        "seconds": 17.416028900001038,
+        "selected_count": 30,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 220133.67733665498,
+          "additional_people": 165973.162690695,
+          "additional_city_share": 0.11988306232759896,
+          "additional_unserved_share": 0.12476386863982614,
+          "uncovered_people": 1164325.140016106,
+          "uncovered_share": 0.8409965868413658,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 1602.5250802286048,
+            "median_m": 1458.687809654036
+          }
+        },
+        "same_candidate_pool": false
+      }
+    ],
+    "bug_fixed": [
+      {
+        "k": 1,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ]
+        ],
+        "seconds": [
+          0.7721511999989161
+        ],
+        "selected_count": 1,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 67613.25783309399,
+          "additional_people": 13452.743187134,
+          "additional_city_share": 0.009716968839027756,
+          "additional_unserved_share": 0.010112576374608061,
+          "uncovered_people": 1316845.559519667,
+          "uncovered_share": 0.951162680329937,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 3902.251624802508,
+            "median_m": 3063.1489565017614
+          }
+        },
+        "same_candidate_pool": false
+      },
+      {
+        "k": 3,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ],
+          [
+            56.355445,
+            43.865847
+          ],
+          [
+            56.300708,
+            43.977362
+          ]
+        ],
+        "seconds": [
+          2.0674612000002526,
+          2.0558596000009857,
+          2.2521433000001707
+        ],
+        "selected_count": 3,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 86238.761171747,
+          "additional_people": 32078.246525787,
+          "additional_city_share": 0.023170242497443275,
+          "additional_unserved_share": 0.02411357397097805,
+          "uncovered_people": 1298220.056181014,
+          "uncovered_share": 0.9377094066715216,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 3292.9075095865423,
+            "median_m": 2717.6808080047167
+          }
+        },
+        "same_candidate_pool": false
+      },
+      {
+        "k": 5,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ],
+          [
+            56.355445,
+            43.865847
+          ],
+          [
+            56.300708,
+            43.977362
+          ],
+          [
+            56.252893,
+            43.852741
+          ],
+          [
+            56.286402,
+            43.985821
+          ]
+        ],
+        "seconds": [
+          3.0763060999997833
+        ],
+        "selected_count": 5,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 106154.95885278101,
+          "additional_people": 51994.444206821,
+          "additional_city_share": 0.03755578971011947,
+          "additional_unserved_share": 0.039084800830780746,
+          "uncovered_people": 1278303.85849998,
+          "uncovered_share": 0.9233238594588454,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 3110.2817704753543,
+            "median_m": 2506.682668703755
+          }
+        },
+        "same_candidate_pool": false
+      },
+      {
+        "k": 10,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ],
+          [
+            56.355445,
+            43.865847
+          ],
+          [
+            56.300708,
+            43.977362
+          ],
+          [
+            56.252893,
+            43.852741
+          ],
+          [
+            56.286402,
+            43.985821
+          ],
+          [
+            56.33019,
+            43.855275
+          ],
+          [
+            56.237019,
+            43.885484
+          ],
+          [
+            56.339394,
+            43.879265
+          ],
+          [
+            56.318392,
+            44.054496
+          ],
+          [
+            56.329984,
+            43.932912
+          ]
+        ],
+        "seconds": [
+          5.674706599998899,
+          5.508074600000327,
+          5.393072000000757
+        ],
+        "selected_count": 10,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 132397.78104274202,
+          "additional_people": 78237.266396782,
+          "additional_city_share": 0.056511082464973814,
+          "additional_unserved_share": 0.05881182155730793,
+          "uncovered_people": 1252061.036310019,
+          "uncovered_share": 0.904368566703991,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 2836.440519040156,
+            "median_m": 2157.2696477272416
+          }
+        },
+        "same_candidate_pool": false
+      },
+      {
+        "k": 30,
+        "points_lat_lon": [
+          [
+            56.317179,
+            44.014107
+          ],
+          [
+            56.355445,
+            43.865847
+          ],
+          [
+            56.300708,
+            43.977362
+          ],
+          [
+            56.252893,
+            43.852741
+          ],
+          [
+            56.286402,
+            43.985821
+          ],
+          [
+            56.33019,
+            43.855275
+          ],
+          [
+            56.237019,
+            43.885484
+          ],
+          [
+            56.339394,
+            43.879265
+          ],
+          [
+            56.318392,
+            44.054496
+          ],
+          [
+            56.329984,
+            43.932912
+          ],
+          [
+            56.363959,
+            43.815413
+          ],
+          [
+            56.218254,
+            43.800559
+          ],
+          [
+            56.345203,
+            43.82732
+          ],
+          [
+            56.290642,
+            44.068106
+          ],
+          [
+            56.300709,
+            43.873934
+          ],
+          [
+            56.314416,
+            43.899396
+          ],
+          [
+            56.345283,
+            43.935721
+          ],
+          [
+            56.271384,
+            43.910322
+          ],
+          [
+            56.244128,
+            43.980485
+          ],
+          [
+            56.239461,
+            43.959633
+          ],
+          [
+            56.265128,
+            44.021904
+          ],
+          [
+            56.317829,
+            43.983372
+          ],
+          [
+            56.296671,
+            44.034026
+          ],
+          [
+            56.310884,
+            43.808973
+          ],
+          [
+            56.385827,
+            43.754805
+          ],
+          [
+            56.270669,
+            43.931335
+          ],
+          [
+            56.379909,
+            43.792245
+          ],
+          [
+            56.312263,
+            44.075662
+          ],
+          [
+            56.273464,
+            44.05399
+          ],
+          [
+            56.256268,
+            43.928507
+          ]
+        ],
+        "seconds": [
+          17.311855100000685,
+          17.98811620000015,
+          17.724377800001093
+        ],
+        "selected_count": 30,
+        "metrics": {
+          "city_demand_people": 1384458.817352761,
+          "covered_before_people": 54160.51464595999,
+          "covered_after_people": 220133.67733665498,
+          "additional_people": 165973.162690695,
+          "additional_city_share": 0.11988306232759896,
+          "additional_unserved_share": 0.12476386863982614,
+          "uncovered_people": 1164325.140016106,
+          "uncovered_share": 0.8409965868413658,
+          "unmatched_people": 129521.60453169,
+          "unreachable_valid_people": 2019.2853995709997,
+          "multiple_new_zones_people": 0.0,
+          "overlap_new_share": 0.0,
+          "distance_before": {
+            "mean_m": 4234.947275120092,
+            "median_m": 3440.714002080493
+          },
+          "distance_after": {
+            "mean_m": 1602.5250802286048,
+            "median_m": 1458.687809654036
+          }
+        },
+        "same_candidate_pool": false
+      }
+    ]
+  },
+  "performance": {
+    "3": {
+      "samples_seconds": {
+        "preparation": [
+          12.658656500001598,
+          11.07056730000113,
+          11.863824000000022
+        ],
+        "cold_analysis": [
+          1.979906000000483,
+          1.8272407999993447,
+          2.006911599999512
+        ],
+        "warm_analysis": [
+          1.5020729999996547,
+          1.3985556999996334,
+          1.3213181999999506
+        ]
+      },
+      "median_seconds": {
+        "preparation": 11.863824000000022,
+        "cold_analysis": 1.979906000000483,
+        "warm_analysis": 1.3985556999996334
+      },
+      "samples_working_set_mib": {
+        "preparation": [
+          227.82421875,
+          233.0078125,
+          233.80078125
+        ],
+        "cold_analysis": [
+          230.27734375,
+          240.59375,
+          243.3359375
+        ],
+        "warm_analysis": [
+          224.84375,
+          226.81640625,
+          243.359375
+        ]
+      },
+      "median_working_set_mib": {
+        "preparation": 233.0078125,
+        "cold_analysis": 240.59375,
+        "warm_analysis": 226.81640625
+      }
+    },
+    "10": {
+      "samples_seconds": {
+        "preparation": [
+          11.168404500000179,
+          11.352265800000168,
+          11.5379611999997
+        ],
+        "cold_analysis": [
+          2.0070076000010886,
+          1.9796836000004987,
+          2.1822703999987425
+        ],
+        "warm_analysis": [
+          1.3738792000003741,
+          1.3308120999990933,
+          1.6730554999994638
+        ]
+      },
+      "median_seconds": {
+        "preparation": 11.352265800000168,
+        "cold_analysis": 2.0070076000010886,
+        "warm_analysis": 1.3738792000003741
+      },
+      "samples_working_set_mib": {
+        "preparation": [
+          237.30859375,
+          237.796875,
+          236.8671875
+        ],
+        "cold_analysis": [
+          230.4296875,
+          244.171875,
+          233.93359375
+        ],
+        "warm_analysis": [
+          234.875,
+          244.203125,
+          237.90234375
+        ]
+      },
+      "median_working_set_mib": {
+        "preparation": 237.30859375,
+        "cold_analysis": 233.93359375,
+        "warm_analysis": 237.90234375
+      }
+    },
+    "30": {
+      "samples_seconds": {
+        "preparation": [
+          12.858479599999555,
+          12.816439199999877,
+          17.90591999999924
+        ],
+        "cold_analysis": [
+          2.1661205000000336,
+          2.2556848999993235,
+          3.393269500000315
+        ],
+        "warm_analysis": [
+          1.556652999999642,
+          1.688617299998441,
+          2.028771200000847
+        ]
+      },
+      "median_seconds": {
+        "preparation": 12.858479599999555,
+        "cold_analysis": 2.2556848999993235,
+        "warm_analysis": 1.688617299998441
+      },
+      "samples_working_set_mib": {
+        "preparation": [
+          238.30859375,
+          237.953125,
+          237.4296875
+        ],
+        "cold_analysis": [
+          243.08203125,
+          244.87890625,
+          244.7734375
+        ],
+        "warm_analysis": [
+          241.12890625,
+          235.015625,
+          243.77734375
+        ]
+      },
+      "median_working_set_mib": {
+        "preparation": 237.953125,
+        "cold_analysis": 244.7734375,
+        "warm_analysis": 241.12890625
+      }
+    }
+  },
+  "peak_rss_mib": 256.6953125
+}

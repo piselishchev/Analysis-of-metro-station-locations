@@ -29,8 +29,11 @@ SEED = 20261211
 BASE = Scenario()
 
 
-def peak_mib():
+def memory_mib(*, peak=True):
     if os.name != "nt":
+        if not peak:
+            statm = Path("/proc/self/statm")
+            return int(statm.read_text().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2**20 if statm.exists() else None
         import resource
         factor = 1 if sys.platform == "darwin" else 1024
         return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * factor / 2**20
@@ -51,7 +54,7 @@ def peak_mib():
     get_metrics.argtypes = [wintypes.HANDLE, ctypes.POINTER(ProcessMemory), wintypes.DWORD]
     if not get_metrics(get_process(), ctypes.byref(stats), stats.cb):
         return None
-    return stats.peak / 2**20
+    return (stats.peak if peak else stats.working) / 2**20
 
 
 def xy_from_locations(locations, lat_first=False):
@@ -161,16 +164,25 @@ def timings(location, repeats):
     output = {}
     for k in (3, 10, 30):
         samples = {"preparation": [], "cold_analysis": [], "warm_analysis": []}
+        working_set = {phase: [] for phase in samples}
         for _ in range(repeats):
             started = perf_counter()
             service = AnalysisService(location)
             samples["preparation"].append(perf_counter() - started)
+            working_set["preparation"].append(memory_mib(peak=False))
             scenario = replace(BASE, k=k)
             for phase in ("cold_analysis", "warm_analysis"):
                 started = perf_counter()
                 service.analyze(scenario, include_layers=True)
                 samples[phase].append(perf_counter() - started)
-        output[str(k)] = {"samples_seconds": samples, "median_seconds": {phase: median(time) for phase, time in samples.items()}}
+                working_set[phase].append(memory_mib(peak=False))
+        output[str(k)] = {
+            "samples_seconds": samples,
+            "median_seconds": {phase: median(time) for phase, time in samples.items()},
+            "samples_working_set_mib": working_set,
+            "median_working_set_mib": {phase: median(values) if None not in values else None
+                                       for phase, values in working_set.items()},
+        }
     return output
 
 
@@ -196,8 +208,19 @@ def markdown(report):
                      f"{m['additional_people']:.0f} | {m['additional_city_share']:.2%} | {m['covered_after_people']:.0f} | "
                      f"{m['uncovered_people']:.0f} | {m['multiple_new_zones_people']:.0f} | {m['distance_after']['mean_m']:.0f} |")
     reference = report["sensitivity"]["reference"]["metrics"]
+    by_k = {(row["scenario"]["k"], row["scenario"]["method"]): row["metrics"]["additional_people"]
+            for row in report["common_pool"]}
+    comparisons = [(k, by_k[k, "coverage"] - by_k[k, "legacy"], by_k[k, "coverage"] - by_k[k, "population"])
+                   for k in (1, 3, 5, 10, 30)]
+    bigger_a = sum(a > 1e-6 for _, a, _ in comparisons)
+    bigger_b = sum(b > 1e-6 for _, _, b in comparisons)
+    tied_b = sum(abs(b) <= 1e-6 for _, _, b in comparisons)
     lines += [
         "",
+        f"У режима дополнительного охвата прирост выше, чем у A, в {bigger_a} из 5 конфигураций. "
+        f"При сравнении с B число улучшений равно {bigger_b}, а число совпадений по приросту — {tied_b}. "
+        "Сравнение опирается на ту же модель спроса, по которой выбирались точки. "
+        "Выигрыш по охвату сам по себе не устанавливает, как изменится реальный пассажиропоток.", "",
         f"Оценочный спрос города {reference['city_demand_people']:.0f} чел. "
         f"До расчёта охвачено {reference['covered_before_people']:.0f}. "
         f"Доля дополнительного от ранее неохваченного спроса, медианное расстояние, "
@@ -251,12 +274,14 @@ def markdown(report):
         "Три последовательных замера на конфигурацию. Холодный расчёт строит сетку и матрицу, тёплый использует "
         "их повторно. Оба включают подготовку слоёв GeoJSON в памяти до HTTP-сериализации. "
         "Peak RSS измерен по процессу целиком, включая интерпретатор и библиотеки.", "",
-        "| k | Подготовка данных, с | Холодный расчёт, с | Тёплый расчёт, с |",
-        "|---:|---:|---:|---:|",
+        "| k | Подготовка, с | Холодный расчёт, с | Тёплый расчёт, с | Память после подготовки / холодного / тёплого, МиБ |",
+        "|---:|---:|---:|---:|---:|",
     ]
     for k, row in report.get("performance", {}).items():
         t = row["median_seconds"]
-        lines.append(f"| {k} | {t['preparation']:.3f} | {t['cold_analysis']:.3f} | {t['warm_analysis']:.3f} |")
+        memory = " / ".join(f"{amount:.1f}" if amount is not None else "—"
+                            for amount in row["median_working_set_mib"].values())
+        lines.append(f"| {k} | {t['preparation']:.3f} | {t['cold_analysis']:.3f} | {t['warm_analysis']:.3f} | {memory} |")
     if report.get("peak_rss_mib"):
         lines.append(f"\nПиковый размер рабочей памяти процесса {report['peak_rss_mib']:.1f} МиБ.")
     lines += [
@@ -264,6 +289,8 @@ def markdown(report):
         "См. README. Для полной серии укажите распакованный снимок при запуске scripts.legacy_run, "
         "затем передайте его JSON параметром --legacy скрипту scripts.benchmark. "
         "Синтетические регрессионные проверки запускаются отдельно командой python -m pytest.", "",
+        "Отдельный эксперимент оценивает подбор точек и перенос калибровки на растровом слое WorldPop 2025. "
+        "[Демографическая сверка](experiments/WORLDPOP.md).", "",
         "Слои OpenStreetMap используются по ODbL. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).",
     ]
     return "\n".join(lines) + "\n"
@@ -305,7 +332,7 @@ def main():
         report["archived"] = evaluate_archived(service, read_json(args.legacy))
     if not args.skip_performance:
         report["performance"] = timings(args.data, args.repeats)
-        report["peak_rss_mib"] = peak_mib()
+        report["peak_rss_mib"] = memory_mib()
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
                                           encoding="utf-8")

@@ -1,0 +1,343 @@
+{
+  "source": "https://doi.org/10.5258/SOTON/WP00839",
+  "split_x_m": 435000,
+  "macro_m": 1000,
+  "demographic_comparison": {
+    "worldpop_estimated_total": 1202679.567593,
+    "proxy_total": 1384458.817352761,
+    "calibration_factor": 0.9523662046547281,
+    "calibration_cells_west": 286,
+    "heldout_cells_east": 121,
+    "heldout_worldpop": 365338.75718699995,
+    "heldout_proxy": 505237.35158311995,
+    "heldout_mae_per_cell_uncalibrated": 1752.9738894910247,
+    "heldout_mae_per_cell_calibrated": 1635.3225136767667,
+    "heldout_rank_spearman": 0.9204848657777055
+  },
+  "unchanged_site_selection_evaluated_on_worldpop": [
+    {
+      "k": 1,
+      "method": "legacy",
+      "selected_count": 1,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 86468.175543,
+        "additional_people": 12236.133829999999,
+        "additional_city_share": 0.010174059790912522,
+        "additional_unserved_share": 0.010843334359263065,
+        "uncovered_people": 1116211.39205,
+        "uncovered_share": 0.928103729477957,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3688.0674862267088,
+          "median_m": 2762.7639761416235
+        }
+      }
+    },
+    {
+      "k": 1,
+      "method": "population",
+      "selected_count": 1,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 84444.33555,
+        "additional_people": 10212.293837000001,
+        "additional_city_share": 0.008491284056183412,
+        "additional_unserved_share": 0.009049861515745824,
+        "uncovered_people": 1118235.232043,
+        "uncovered_share": 0.9297865052126861,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3663.5090041862913,
+          "median_m": 2733.9761399135314
+        }
+      }
+    },
+    {
+      "k": 1,
+      "method": "coverage",
+      "selected_count": 1,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 84444.33555,
+        "additional_people": 10212.293837000001,
+        "additional_city_share": 0.008491284056183412,
+        "additional_unserved_share": 0.009049861515745824,
+        "uncovered_people": 1118235.232043,
+        "uncovered_share": 0.9297865052126861,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3663.5090041862913,
+          "median_m": 2733.9761399135314
+        }
+      }
+    },
+    {
+      "k": 3,
+      "method": "legacy",
+      "selected_count": 3,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 101767.339742,
+        "additional_people": 27535.298028999998,
+        "additional_city_share": 0.022894957868211035,
+        "additional_unserved_share": 0.02440104426435521,
+        "uncovered_people": 1100912.2278510001,
+        "uncovered_share": 0.9153828314006587,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 1216.753833,
+        "overlap_new_share": 0.0441888746480435,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3626.5695523039026,
+          "median_m": 2664.418495890452
+        }
+      }
+    },
+    {
+      "k": 3,
+      "method": "population",
+      "selected_count": 3,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 95553.420823,
+        "additional_people": 21321.37911,
+        "additional_city_share": 0.017728229267810588,
+        "additional_unserved_share": 0.018894435603793718,
+        "uncovered_people": 1107126.14677,
+        "uncovered_share": 0.920549560001059,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 0.0,
+        "overlap_new_share": 0.0,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3500.2770142017357,
+          "median_m": 2566.0160294262296
+        }
+      }
+    },
+    {
+      "k": 3,
+      "method": "coverage",
+      "selected_count": 3,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 103344.022825,
+        "additional_people": 29111.981112,
+        "additional_city_share": 0.02420593306516688,
+        "additional_unserved_share": 0.02579825862022032,
+        "uncovered_people": 1099335.544768,
+        "uncovered_share": 0.9140718562037028,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 1696.823489,
+        "overlap_new_share": 0.05828608786437303,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3598.48039321119,
+          "median_m": 2642.4968939562623
+        }
+      }
+    },
+    {
+      "k": 5,
+      "method": "legacy",
+      "selected_count": 5,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 114328.86024400001,
+        "additional_people": 40096.818531,
+        "additional_city_share": 0.033339569085095826,
+        "additional_unserved_share": 0.0355327275849457,
+        "uncovered_people": 1088350.707349,
+        "uncovered_share": 0.9049382201837738,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 1216.753833,
+        "overlap_new_share": 0.030345395908637808,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 2920.096160506288,
+          "median_m": 2298.666723699189
+        }
+      }
+    },
+    {
+      "k": 5,
+      "method": "population",
+      "selected_count": 5,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 110753.755383,
+        "additional_people": 36521.71367,
+        "additional_city_share": 0.030366952806135432,
+        "additional_unserved_share": 0.03236456532750088,
+        "uncovered_people": 1091925.8122100001,
+        "uncovered_share": 0.9079108364627343,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 2114.9057820000003,
+        "overlap_new_share": 0.05686644613670876,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3332.2114556001375,
+          "median_m": 2368.5218624667864
+        }
+      }
+    },
+    {
+      "k": 5,
+      "method": "coverage",
+      "selected_count": 5,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 119261.738057,
+        "additional_people": 45029.696343999996,
+        "additional_city_share": 0.0374411418946119,
+        "additional_unserved_share": 0.03990411189823327,
+        "uncovered_people": 1083417.829536,
+        "uncovered_share": 0.9008366473742577,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 1696.823489,
+        "overlap_new_share": 0.03575882810692976,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3004.9067534990922,
+          "median_m": 2355.607115597959
+        }
+      }
+    },
+    {
+      "k": 10,
+      "method": "legacy",
+      "selected_count": 10,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 141434.831267,
+        "additional_people": 67202.78955399999,
+        "additional_city_share": 0.05587755156470918,
+        "additional_unserved_share": 0.05955331374544251,
+        "uncovered_people": 1061244.7363260002,
+        "uncovered_share": 0.8824002377041605,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 1216.753833,
+        "overlap_new_share": 0.01800925059146121,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 2630.3753741680207,
+          "median_m": 2055.238908472256
+        }
+      }
+    },
+    {
+      "k": 10,
+      "method": "population",
+      "selected_count": 10,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 139814.107141,
+        "additional_people": 65582.065428,
+        "additional_city_share": 0.054529957268047394,
+        "additional_unserved_share": 0.058117071395816115,
+        "uncovered_people": 1062865.460452,
+        "uncovered_share": 0.8837478320008222,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 2651.1067220000004,
+        "overlap_new_share": 0.03802813447493143,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 3234.9352269348233,
+          "median_m": 2168.6764436814174
+        }
+      }
+    },
+    {
+      "k": 10,
+      "method": "coverage",
+      "selected_count": 10,
+      "metrics": {
+        "city_demand_people": 1202679.567593,
+        "covered_before_people": 74232.041713,
+        "covered_after_people": 148260.483569,
+        "additional_people": 74028.44185599999,
+        "additional_city_share": 0.061552922200347915,
+        "additional_unserved_share": 0.06560202415993621,
+        "uncovered_people": 1054419.084024,
+        "uncovered_share": 0.8767248670685217,
+        "unmatched_people": 139634.080265,
+        "unreachable_valid_people": 1582.387863,
+        "multiple_new_zones_people": 1696.823489,
+        "overlap_new_share": 0.022195025339741638,
+        "distance_before": {
+          "mean_m": 3913.8955173887543,
+          "median_m": 2978.9470762341502
+        },
+        "distance_after": {
+          "mean_m": 2690.170301985589,
+          "median_m": 2052.788777189905
+        }
+      }
+    }
+  ]
+}
