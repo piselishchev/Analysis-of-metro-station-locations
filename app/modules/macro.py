@@ -4,11 +4,7 @@ import math
 
 def calculate_value(cell, criteria=None):
     # Если население меньше 1000, сразу возвращаем 0
-    if cell.population < 1000:
-        return 0
-
-    # Запрещаем ячейки, расположенные ближе 500 м к любой существующей станции метро
-    if cell.metro_distance is not None and cell.metro_distance < 500:
+    if cell.population < 500:
         return 0
 
     population_val = 0

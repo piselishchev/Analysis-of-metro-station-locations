@@ -87,7 +87,7 @@ def find_coords(macro_cell, graph, micro_step=100):
                 })
 
     if not micro_results:
-        return None
+        return (round(lat, 6), round(lon, 6))
 
     # 4. Поиск "центра притяжения"
     # Сортируем результаты по убыванию баллов
