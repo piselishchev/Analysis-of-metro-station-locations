@@ -114,6 +114,11 @@ class AnalysisService:
         prepared = self.prepare_grid(scenario.grid_m, scenario.distance)
         existing = self.city.metro if active is None else active
         other_weights = TRANSIT_WEIGHTS if scenario.method == "transit" else scenario.weights
+        used_weights = dict(other_weights)
+        parameters = asdict(scenario)
+        del parameters["weights"]
+        if scenario.method == "custom":
+            parameters["weights"] = used_weights
         metro_xy = xy_for(existing)
         existing_straight = cdist(prepared.xy, metro_xy)
         eligible = np.flatnonzero(np.all(existing_straight >= scenario.existing_separation_m, axis=1))
@@ -177,9 +182,9 @@ class AnalysisService:
                           "rail_m": finite(values["train"][i]), "rail_id": proximity["train_id"][eligible[i]],
                           "street_connections": candidate.street_connections, "road_classes": candidate.road_classes},
                 "criteria": {key: {"value": finite(values[key][i]), "normalized": float(normalized[key][i]),
-                                   "weight": dict(other_weights).get(key),
-                                   "contribution": float(normalized[key][i] * dict(other_weights)[key])
-                                   if key in dict(other_weights) else None}
+                                   "weight": used_weights.get(key),
+                                   "contribution": float(normalized[key][i] * used_weights[key])
+                                   if key in used_weights else None}
                              for key in values},
             })
         warnings = ["Спрос оценён по площади зданий. Пригодность каждой точки требует проверки."]
@@ -190,7 +195,7 @@ class AnalysisService:
         if solution.status == "insufficient":
             warnings.append("При заданных ограничениях требуемое число точек не найдено.")
         result = {
-            "dataset": self.metadata(), "scenario": asdict(scenario), "weights": dict(other_weights),
+            "dataset": self.metadata(), "scenario": parameters, "weights": used_weights,
             "distance_label": ("по прямой" if scenario.distance == "straight" else
                                "пешеходная сеть" if self.city.manifest["network_type"] == "walk" else
                                "дорожное приближение"),

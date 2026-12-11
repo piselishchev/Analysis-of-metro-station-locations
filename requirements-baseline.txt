@@ -1,0 +1,16 @@
+-r requirements-dev.txt
+osmnx==2.0.7
+geopandas==1.2.1
+geopy==2.4.1
+geographiclib==2.1
+pandas==3.1.2
+pyogrio==0.13.0
+requests==2.34.2
+charset-normalizer==3.5.3
+idna==3.22
+urllib3==2.8.0
+python-dateutil==4.0.0
+tzdata==2026.6 ; sys_platform == "win32"
+scikit-learn==1.7.2
+joblib==1.5.3
+threadpoolctl==3.6.0

@@ -1,13 +1,10 @@
-from app import create_app
-from app.config import Config
-import osmnx as ox
+import os
 
-cache_dir = Config.DATA_DIR / "osmnx_cache"
-ox.settings.use_cache = True
-ox.settings.cache_folder = str(cache_dir)
-    
+from app import create_app
+
 app = create_app()
 
-if __name__ == '__main__':
-    app.run(debug=True)
-
+if __name__ == "__main__":
+    app.run(host=os.environ.get("METRO_HOST", "127.0.0.1"),
+            port=int(os.environ.get("METRO_PORT", "5000")),
+            debug=os.environ.get("METRO_DEBUG") == "1")

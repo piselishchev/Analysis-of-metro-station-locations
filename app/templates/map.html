@@ -1,425 +1,138 @@
-{% extends "base.html" %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metro Future · Нижний Новгород</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/ol.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='metro.css') }}">
+  <script defer src="{{ url_for('static', filename='vendor/dist/ol.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='metro.js') }}"></script>
+</head>
+<body data-tile-url="{{ tile_url or '' }}">
+  <header class="topbar">
+    <a class="brand" href="#workspace"><span class="mark" aria-hidden="true">М</span> Metro Future</a>
+    <div class="city-heading"><strong>Нижний Новгород</strong><span id="dataset-label">Локальный набор данных</span></div>
+    <nav aria-label="Разделы"><a href="#workspace">Карта</a><a href="#methodology">Методика</a></nav>
+  </header>
 
-{% block title %}Карта станций{% endblock %}
-
-{% block content %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css">
-<script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js"></script>
-
-<style>
-  body {
-    background-color: lightgray;
-  }
-
-  .criteria-container {
-    background: rgba(255, 255, 255, 0.9);
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    color: #333;
-  }
-
-  .my-custom-select {
-    width: 100%;
-    padding: 8px;
-    border-radius: 5px;
-  }
-
-  #loader {
-    display: none;
-    margin-top: 15px;
-    font-weight: bold;
-    color: #007bff;
-  }
-
-  #map {
-    width: 100%;
-    height: 500px;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .ol-popup {
-    position: absolute;
-    background-color: white;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #cccccc;
-    min-width: 250px;
-  }
-
-  .ol-popup-closer {
-    text-decoration: none;
-    position: absolute;
-    top: 8px;
-    right: 10px;
-    color: #666;
-    font-weight: bold;
-  }
-
-  .ol-popup-closer:after {
-    content: "✖";
-  }
-</style>
-
-<div class="container mt-5">
-  <h1 class="text-center text-white mb-4">Анализ локаций метрополитена</h1>
-
-  <form id="analysisForm">
-    <div class="row justify-content-center">
-      <div class="col-md-5 mb-4">
-        <div class="criteria-container">
-          <h5><i class="fa fa-sliders"></i> Критерии отбора:</h5>
-          <hr>
-          <div class="form-check mb-2">
-            <input class="form-check-input" type="checkbox" value="population" id="checkPop" checked>
-            <label class="form-check-label" for="checkPop">Плотность населения</label>
-          </div>
-          <div class="form-check mb-2">
-            <input class="form-check-input" type="checkbox" value="metro" id="checkMetro" checked>
-            <label class="form-check-label" for="checkMetro">Удаленность от существующих станций</label>
-          </div>
-          <div class="form-check mb-2">
-            <input class="form-check-input" type="checkbox" value="center" id="checkCenter" checked>
-            <label class="form-check-label" for="checkCenter">Близость к центру города</label>
-          </div>
-          <div class="form-check mb-2">
-            <input class="form-check-input" type="checkbox" value="airport" id="checkAir">
-            <label class="form-check-label" for="checkAir">Близость к аэропорту</label>
-          </div>
-          <div class="form-check mb-2">
-            <input class="form-check-input" type="checkbox" value="train" id="checkTrain">
-            <label class="form-check-label" for="checkTrain">Близость к Ж/Д вокзалам</label>
-          </div>
+  <main id="workspace" class="workspace">
+    <aside class="sidebar" aria-labelledby="parameters-title">
+      <h1 id="parameters-title">Параметры анализа</h1>
+      <form id="scenario-form">
+        <label for="method">Сценарий</label>
+        <select id="method" name="method">
+          <option value="coverage">Дополнительный охват</option>
+          <option value="transit">Близость к ЖД и центру</option>
+          <option value="custom">Свои критерии</option>
+          <option value="population">По спросу в макроячейке</option>
+          <option value="legacy">По исходной формуле</option>
+        </select>
+        <p id="method-summary" class="field-note">Приоритет у точек, которые охватывают ранее неохваченный спрос.</p>
+        <div class="fields">
+          <div><label for="count">Число станций</label><input id="count" name="k" type="number" min="1" max="30" value="3" required></div>
+          <div><label for="radius">Радиус, м</label><input id="radius" name="radius_m" type="number" min="100" max="1500" step="1" value="800" required></div>
         </div>
-      </div>
+        <label for="distance">Расстояние</label>
+        <select id="distance" name="distance">
+          <option value="network" id="network-option">По доступной сети</option>
+          <option value="straight">По прямой</option>
+        </select>
+        <details id="advanced">
+          <summary>Сетка, ограничения и спрос</summary>
+          <label for="grid-size">Сторона макроячейки</label>
+          <select id="grid-size" name="grid_m">
+            <option value="500">500 м</option><option value="1000" selected>1 000 м</option><option value="1500">1 500 м</option>
+          </select>
+          <div class="fields">
+            <div><label for="separation">Между новыми, м</label><input id="separation" name="separation_m" type="number" min="0" max="6000" value="800" required></div>
+            <div><label for="existing">До действующих, м</label><input id="existing" name="existing_separation_m" type="number" min="0" max="4000" value="500" required></div>
+          </div>
+          <p class="field-note">Минимальные расстояния по прямой. До одной новой станции на макроячейку.</p>
+          <div class="fields">
+            <div><label for="floors">Этажей при пропуске</label><input id="floors" name="floor_default" type="number" min="1" max="15" value="3" required></div>
+            <div><label for="res-share">Жилая доля, %</label><input id="res-share" name="res_share" type="number" min="0" max="100" value="35" required></div>
+          </div>
+        </details>
+        <fieldset id="weights" hidden disabled>
+          <legend>Веса критериев</legend>
+          <p class="field-note">Ноль отключает критерий. Остальные веса нормируются до суммы 1.</p>
+          <label>Спрос в макроячейке <input type="number" data-weight="population" min="0" max="100" value="1" required></label>
+          <label>Удалённость от метро <input type="number" data-weight="metro" min="0" max="100" value="1" required></label>
+          <label>Близость к центру <input type="number" data-weight="center" min="0" max="100" value="0" required></label>
+          <label>Близость к аэропорту <input type="number" data-weight="airport" min="0" max="100" value="0" required></label>
+          <label>Близость к ЖД <input type="number" data-weight="train" min="0" max="100" value="0" required></label>
+        </fieldset>
+        <button class="primary" id="calculate" type="submit">Рассчитать</button>
+        <p id="request-status" class="request-status" role="status" aria-live="polite"></p>
+      </form>
+      <p id="network-notice" class="notice">Параметры сети загружаются.</p>
+    </aside>
 
-      <div class="col-md-5 mb-4">
-        <div class="criteria-container">
-          <h5><i class="fa fa-map-marker"></i> Параметры поиска:</h5>
-          <hr>
-          <div class="mb-3">
-            <label for="SelectAmount" class="form-label">Количество планируемых станций:</label>
-            <select class="form-control my-custom-select" id="SelectAmount">
-              <option value="1">1 станция</option>
-              <option value="2">2 станции</option>
-              <option value="3" selected>3 станции</option>
-              <option value="5">5 станций</option>
-              <option value="8">8 станций</option>
-              <option value="10">10 станций</option>
-              <option value="15">15 станций</option>
-              <option value="20">20 станций</option>
-              <option value="25">25 станций</option>
-              <option value="30">30 станций</option>
-            </select>
+    <section class="map-panel" aria-labelledby="map-title">
+      <div class="map-header"><h2 id="map-title">Карта города</h2><button type="button" id="fit-map" class="quiet">Весь город</button></div>
+      <div class="map-area">
+        <div id="map" tabindex="0" aria-label="Карта Нижнего Новгорода. Стрелки перемещают карту, плюс и минус меняют масштаб."></div>
+        <div id="map-error" class="map-error" role="alert" hidden></div>
+        <details id="map-layers" class="map-layers" open>
+          <summary>Слои и легенда</summary>
+          <div class="legend">
+            <label><input type="checkbox" data-layer="metro" checked><span class="swatch metro"></span> Действующие станции</label>
+            <label><input type="checkbox" data-layer="proposals" checked><span class="swatch proposal"></span> Предлагаемые станции</label>
+            <label><input type="checkbox" data-layer="coverage" checked><span class="swatch coverage"></span> Охват ячеек спроса</label>
+            <p><span class="swatch base"></span> До расчёта <span class="swatch coverage"></span> Прирост</p>
+            <label><input type="checkbox" data-layer="grid"><span class="swatch grid"></span> Макросетка</label>
+            <label><input type="checkbox" data-layer="demand"><span class="swatch demand"></span> Спрос по ячейкам</label>
+            <p>Точки спроса, оц. чел. на 100 × 100 м: &lt; 40, 40–149, ≥ 150.</p>
+            <label><input type="checkbox" data-layer="rail"><span class="swatch rail"></span> Железнодорожные станции</label>
           </div>
-          <button type="button" onclick="runAnalysis()" class="btn btn-primary btn-block btn-lg">
-            Запустить алгоритм
-          </button>
-          <div id="loader" class="text-center">
-            <i class="fa fa-spinner fa-spin"></i> Обработка...
-          </div>
+        </details>
+        <p id="map-popup" class="map-popup" aria-live="polite" hidden></p>
+      </div>
+      <div class="map-footer"><span id="map-note">Локальные дороги и граница города</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+    </section>
+
+    <aside class="results-panel" aria-labelledby="results-title">
+      <div class="results-heading"><h2 id="results-title">Результаты</h2><span id="result-count" class="count" hidden></span></div>
+      <p id="result-empty" class="empty">Выберите параметры и запустите расчёт. Действующие станции уже доступны на карте.</p>
+      <div id="result-content" hidden>
+        <div class="metric"><span>Дополнительно охвачено</span><strong id="additional">—</strong><span id="additional-share"></span></div>
+        <div id="coverage-chart" class="coverage-chart" aria-label="Охват до и после"></div>
+        <p id="result-state" class="field-note"></p>
+        <p id="result-warnings" class="field-note"></p>
+        <div class="actions">
+          <button class="quiet" id="pin-result" type="button" aria-label="Сохранить для сравнения">Сохранить сценарий</button>
+          <button class="quiet" id="export-csv" type="button">CSV</button>
+          <button class="quiet" id="export-geojson" type="button">GeoJSON</button>
         </div>
+        <label class="sort-label" for="sort-results">Сортировка</label>
+        <select id="sort-results">
+          <option value="rank">По порядку выбора</option>
+          <option value="marginal_people">По приросту охвата</option>
+          <option value="lon">По долготе</option>
+        </select>
+        <ol id="station-list" class="station-list"></ol>
+        <div id="site-detail" class="site-detail" hidden></div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="methodology" id="methodology" aria-labelledby="methodology-title">
+    <h2 id="methodology-title">Методика и сравнение</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Как считается охват</h3>
+        <p>Оценку спроса получают из площади и этажности зданий. Новая станция добавляет спрос только для тех ячеек,
+          у которых поблизости ещё нет действующей станции. Если ячейка попадает в зоны двух новых станций, её учитывают один раз.</p>
+        <p>Макросетка задаёт районы, а координаты кандидатов берутся из узлов сети. Охват показан ячейками с оценкой
+          спроса. Требуются данные о проходах, геологии, стоимости и трассировке линий, чтобы оценить пригодность для строительства.</p>
+      </div>
+      <div>
+        <h3>Два сценария</h3>
+        <p id="comparison-empty">Сохраните расчёт для сравнения, измените параметры и запустите новый.</p>
+        <div id="comparison" tabindex="0" hidden></div>
       </div>
     </div>
-  </form>
-
-  <div id="map-area" class="mt-4" style="display:none;">
-    <div class="criteria-container">
-      <h4>Карта точек</h4>
-      <div id="map"></div>
-      <div id="popup" class="ol-popup" style="display:none;">
-        <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-        <div id="popup-content"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="results-area" class="mt-4" style="display:none;">
-    <div class="criteria-container">
-      <h4>Результаты анализа:</h4>
-      <div id="points-list"></div>
-    </div>
-  </div>
-<!-- Скрытые элементы для передачи данных о существующих станциях -->
-<div id="metro-stations-data" data-stations='{{ existing_metro_stations | tojson | safe }}' style="display:none;"></div>
-<div id="train-stations-data" data-stations='{{ existing_train_stations | tojson | safe }}' style="display:none;"></div>
-
-<script>
-  // Получение данных о существующих станциях метро
-  const metroDataElement = document.getElementById('metro-stations-data');
-  let existingMetroStations = [];
-  if (metroDataElement && metroDataElement.dataset.stations) {
-    try {
-      existingMetroStations = JSON.parse(metroDataElement.dataset.stations);
-    } catch (e) {
-      console.error('Ошибка парсинга станций метро:', e);
-    }
-  }
-
-  // Получение данных о Ж/Д вокзалах
-  const trainDataElement = document.getElementById('train-stations-data');
-  let existingTrainStations = [];
-  if (trainDataElement && trainDataElement.dataset.stations) {
-    try {
-      existingTrainStations = JSON.parse(trainDataElement.dataset.stations);
-    } catch (e) {
-      console.error('Ошибка парсинга Ж/Д вокзалов:', e);
-    }
-  }
-
-  let map = null;
-  let metroSource = null;
-  let trainSource = null;
-  let resultsSource = null;
-  let popupOverlay = null;
-
-  // Стиль для существующих станций метро (красный круг с буквой М)
-  const metroStationStyle = new ol.style.Style({
-    image: new ol.style.Circle({
-      radius: 11,
-      fill: new ol.style.Fill({ color: '#e31b23' }),
-      stroke: new ol.style.Stroke({ color: '#ffffff', width: 2 })
-    }),
-    text: new ol.style.Text({
-      text: 'М',
-      font: 'bold 18px "Arial", sans-serif',
-      fill: new ol.style.Fill({ color: '#ffffff' }),
-      stroke: new ol.style.Stroke({ color: '#000000', width: 1 }),
-      offsetY: 1
-    })
-  });
-
-  // Стиль для Ж/Д вокзалов (зелёный круг с буквой Ж)
-  const trainStationStyle = new ol.style.Style({
-    image: new ol.style.Circle({
-      radius: 11,
-      fill: new ol.style.Fill({ color: '#28a745' }),
-      stroke: new ol.style.Stroke({ color: '#ffffff', width: 2 })
-    }),
-    text: new ol.style.Text({
-      text: 'Ж',
-      font: 'bold 16px "Arial", sans-serif',
-      fill: new ol.style.Fill({ color: '#ffffff' }),
-      stroke: new ol.style.Stroke({ color: '#000000', width: 1 }),
-      offsetY: 1
-    })
-  });
-
-  // Стиль для предлагаемых точек (синий кружок с буквой П)
-  const proposedStationStyle = new ol.style.Style({
-    image: new ol.style.Circle({
-      radius: 12,
-      fill: new ol.style.Fill({ color: '#007bff' }),
-      stroke: new ol.style.Stroke({ color: '#ffffff', width: 2 })
-    }),
-    text: new ol.style.Text({
-      text: 'Н',
-      font: 'bold 16px "Arial", sans-serif',
-      fill: new ol.style.Fill({ color: '#ffffff' }),
-      stroke: new ol.style.Stroke({ color: '#000000', width: 1 }),
-      offsetY: 1
-    })
-  });
-
-  function initMap() {
-    if (map) return;
-
-    metroSource = new ol.source.Vector();
-    trainSource = new ol.source.Vector();
-    resultsSource = new ol.source.Vector();
-
-    const metroLayer = new ol.layer.Vector({
-      source: metroSource,
-      style: metroStationStyle
-    });
-
-    const trainLayer = new ol.layer.Vector({
-      source: trainSource,
-      style: trainStationStyle
-    });
-
-    const resultsLayer = new ol.layer.Vector({
-      source: resultsSource,
-      style: proposedStationStyle
-    });
-
-    popupOverlay = new ol.Overlay({
-      element: document.getElementById('popup'),
-      autoPan: { animation: { duration: 250 } }
-    });
-
-    map = new ol.Map({
-      target: 'map',
-      layers: [
-        new ol.layer.Tile({ source: new ol.source.OSM() }),
-        metroLayer,
-        trainLayer,
-        resultsLayer
-      ],
-      overlays: [popupOverlay],
-      view: new ol.View({
-        center: ol.proj.fromLonLat([44.0059, 56.3269]),
-        zoom: 11
-      })
-    });
-
-    // Добавляем станции метро
-    if (existingMetroStations && Array.isArray(existingMetroStations)) {
-      const features = existingMetroStations.map(station => {
-        return new ol.Feature({
-          geometry: new ol.geom.Point(ol.proj.fromLonLat([station.lon, station.lat])),
-          name: 'Станция метро',
-          type: 'metro'
-        });
-      });
-      metroSource.addFeatures(features);
-    }
-
-    // Добавляем Ж/Д вокзалы
-    if (existingTrainStations && Array.isArray(existingTrainStations)) {
-      const features = existingTrainStations.map(station => {
-        return new ol.Feature({
-          geometry: new ol.geom.Point(ol.proj.fromLonLat([station.lon, station.lat])),
-          name: 'Ж/Д вокзал',
-          type: 'train'
-        });
-      });
-      trainSource.addFeatures(features);
-    }
-
-    // Обработчик клика для попапа
-    map.on('singleclick', function(evt) {
-      let feature = null;
-      map.forEachFeatureAtPixel(evt.pixel, function(f) {
-        feature = f;
-        return true;
-      });
-
-      const popup = document.getElementById('popup');
-      const popupContent = document.getElementById('popup-content');
-
-      if (feature) {
-        const props = feature.getProperties();
-        const coords = props.geometry.getCoordinates();
-        if (props.type === 'metro') {
-          popupContent.innerHTML = `<h6>Станция метро</h6><div>Координаты: ${coords[1].toFixed(6)}, ${coords[0].toFixed(6)}</div>`;
-        } else if (props.type === 'train') {
-          popupContent.innerHTML = `<h6>Ж/Д вокзал</h6><div>Координаты: ${coords[1].toFixed(6)}, ${coords[0].toFixed(6)}</div>`;
-        } else {
-          popupContent.innerHTML = `
-            <h6>${props.name || 'Предлагаемая локация'}</h6>
-            <div>Балл: ${props.score?.toFixed(2) ?? '—'}</div>
-            <div>Координаты: ${props.lat?.toFixed(6) ?? '—'}, ${props.lon?.toFixed(6) ?? '—'}</div>
-          `;
-        }
-        popup.style.display = 'block';
-        popupOverlay.setPosition(evt.coordinate);
-      } else {
-        popup.style.display = 'none';
-        popupOverlay.setPosition(undefined);
-      }
-    });
-
-    document.getElementById('popup-closer').onclick = function() {
-      document.getElementById('popup').style.display = 'none';
-      popupOverlay.setPosition(undefined);
-      return false;
-    };
-  }
-
-  function addResultsToMap(points) {
-    resultsSource.clear();
-    const features = points.map(point => {
-      return new ol.Feature({
-        geometry: new ol.geom.Point(ol.proj.fromLonLat([point.lon, point.lat])),
-        name: point.name,
-        score: point.score,
-        lat: point.lat,
-        lon: point.lon,
-        type: 'proposed'
-      });
-    });
-    resultsSource.addFeatures(features);
-
-    if (features.length > 0) {
-      const extent = resultsSource.getExtent();
-      if (extent && !isNaN(extent[0])) {
-        map.getView().fit(extent, { padding: [40, 40, 40, 40], maxZoom: 14, duration: 500 });
-      }
-    }
-    setTimeout(() => map.updateSize(), 200);
-  }
-
-  function runAnalysis() {
-    const loader = document.getElementById('loader');
-    const resultsArea = document.getElementById('results-area');
-    const pointsList = document.getElementById('points-list');
-    const mapArea = document.getElementById('map-area');
-
-    loader.style.display = 'block';
-    resultsArea.style.display = 'none';
-    mapArea.style.display = 'none';
-    pointsList.innerHTML = '';
-
-    const selectedCriteria = Array.from(
-      document.querySelectorAll('.form-check-input:checked')
-    ).map(cb => cb.value);
-    const amount = document.getElementById('SelectAmount').value;
-
-    fetch('/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ n_stations: amount, criteria: selectedCriteria })
-    })
-    .then(response => response.json())
-    .then(data => {
-      loader.style.display = 'none';
-      resultsArea.style.display = 'block';
-
-      // Сообщение, если найдено меньше станций, чем запрошено
-      if (data.message) {
-        const msgDiv = document.createElement('div');
-        msgDiv.className = 'alert alert-warning';
-        msgDiv.innerHTML = `<strong>${data.message}</strong>`;
-        pointsList.parentNode.insertBefore(msgDiv, pointsList);
-      }
-
-      if (data.results && data.results.length > 0) {
-        data.results.forEach((point, index) => {
-          const item = document.createElement('div');
-          item.className = 'alert alert-info';
-          item.innerHTML = `
-            <strong>${point.name ?? 'Без названия'}</strong><br>
-            Координаты: ${Number(point.lat).toFixed(5)}, ${Number(point.lon).toFixed(5)}<br>
-            Оценка: ${point.score.toFixed(2) ?? '—'}<br>
-            Население в радиусе 500 метров: ${point.population.toFixed(0) ?? '—'}<br>
-            Удалённость от центра: ${point.center.toFixed(1) ?? '—'}<br>
-            Удалённость от аэропорта: ${point.airport.toFixed(1) ?? '—'}<br>
-            Ближайшая станция метро: ${point.metro.toFixed(1) ?? '—'}<br>
-            Ближайшая станция Ж/Д: ${point.train.toFixed(1) ?? '—'}
-          `;
-          pointsList.appendChild(item);
-        });
-
-        mapArea.style.display = 'block';
-        initMap();
-        addResultsToMap(data.results);
-      } else {
-        pointsList.innerHTML = '<p>Точки не найдены. Попробуйте изменить критерии.</p>';
-      }
-    })
-    .catch(error => {
-      console.error('Error:', error);
-      loader.style.display = 'none';
-      alert('Произошла ошибка при расчете. Проверьте консоль бэкенда.');
-    });
-  }
-
-  // Инициализация карты при загрузке страницы (сразу показываем существующие станции)
-  initMap();
-</script>
-
-{% endblock %}
+  </section>
+</body>
+</html>
