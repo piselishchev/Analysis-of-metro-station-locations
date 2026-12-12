@@ -3,3 +3,6 @@ data/demo/*.json text eol=lf
 data/validation/*.json text eol=lf
 *.gz binary
 *.png binary
+# Preserve CRLF even in downloaded source archives.
+*.cmd -text whitespace=cr-at-eol
+*.url -text whitespace=cr-at-eol

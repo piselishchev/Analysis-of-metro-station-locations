@@ -1,4 +1,5 @@
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -47,6 +48,8 @@ def test_offline_status_and_layers(client, monkeypatch):
     assert client.get("/map/Nizhny-Novgorod").status_code == 200
     assert client.get("/api/metadata").json["metric_crs"] == "EPSG:32638"
     base = client.get("/api/layers").json
+    with gzip.open(ROOT / "launch" / "map.json.gz", "rt", encoding="utf-8") as snapshot:
+        assert json.load(snapshot) == base
     assert len(base["roads"]["features"]) > 100
     assert len(base["metro"]["features"]) == 15
     assert base["metro"]["features"][0]["geometry"]["coordinates"] == pytest.approx([43.858167, 56.242039])
