@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Географические данные и кеши
+data/osmnx_cache/
+*.pbf
+*.osm
+*.graphml
+buildings_cache.json
+
+# Настройки редакторов
+.vscode/
+.idea/
