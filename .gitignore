@@ -8,8 +8,6 @@ __pycache__/
 data/osmnx_cache/
 *.pbf
 *.osm
-*.graphml
-buildings_cache.json
 
 # Настройки редакторов
 .vscode/
